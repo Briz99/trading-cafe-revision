@@ -1,0 +1,86 @@
+{
+  "lesson": 2,
+  "title": "Base et différentiels",
+  "cards": [
+    {
+      "id": "l2_definition_base",
+      "type": "flashcard",
+      "front": "Qu'est-ce que la base ?",
+      "back": "Le prix physique moins le prix du future de référence. Elle dépend du lieu, de la qualité, de l'origine et de la période."
+    },
+    {
+      "id": "l2_marge_couverte",
+      "type": "flashcard",
+      "front": "La marge d'un négociant couvert, en une formule ?",
+      "back": "Base vendue − base achetée − coûts. Le niveau du prix flat n'y apparaît pas."
+    },
+    {
+      "id": "l2_prix_fixe_differentiel",
+      "type": "flashcard",
+      "front": "Prix fixe ou différentiel (PTBF) ?",
+      "back": "Au prix fixe, tout le prix est fixé à la signature. En différentiel, seule la base est fixée (« mars +50 ») ; le prix final est le niveau du future à la fixation plus la base."
+    },
+    {
+      "id": "l2_buyers_call",
+      "type": "flashcard",
+      "front": "Buyer's call ou seller's call ?",
+      "back": "En buyer's call, l'acheteur choisit quand fixer le prix ; en seller's call, c'est le vendeur. Il faut fixer avant l'entrée en livraison de l'échéance de référence."
+    },
+    {
+      "id": "l2_efp",
+      "type": "flashcard",
+      "front": "Qu'est-ce qu'un EFP ?",
+      "back": "Exchange for physical : à la fixation, les futures du client sont transférés au négociant, ce qui ferme sa couverture sans passer d'ordre en bourse."
+    },
+    {
+      "id": "l2_long_base",
+      "type": "flashcard",
+      "front": "Un stock couvert est long ou short sur la base ?",
+      "back": "Long : il gagne si la base se renforce et perd si elle s'affaiblit. Son résultat = variation de base × tonnage."
+    },
+    {
+      "id": "l2_deux_dimensions",
+      "type": "flashcard",
+      "front": "Les deux dimensions d'un rapport de position ?",
+      "back": "La position prix flat (contrats physiques à prix fixe + futures, sans les différentiels non fixés) et la position base (tous les contrats physiques, par origine, qualité, lieu, période)."
+    },
+    {
+      "id": "l2_sources_risque_base",
+      "type": "flashcard",
+      "front": "Quatre causes de variation de la base ?",
+      "back": "La logistique (fret, congestion à Mombasa), la qualité réelle, le shilling pour un achat fixé en UGX payé plus tard, et le décalage d'échéances."
+    },
+    {
+      "id": "l2_quiz_calcul_base",
+      "type": "quiz",
+      "question": "Le physique vaut 2 790 USD/t et le future mai 2 680. Quelle est la base ?",
+      "options": ["−110", "+110", "+2 790", "+5 470"],
+      "correctIndex": 1,
+      "explanation": "Base = physique − future = 2 790 − 2 680 = +110."
+    },
+    {
+      "id": "l2_quiz_flat_non_fixe",
+      "type": "quiz",
+      "question": "Une vente en différentiel non fixée entre-t-elle dans la position prix flat ?",
+      "options": ["Oui, pour son tonnage", "Non, elle n'est exposée qu'à la base", "Oui, mais au prix du jour", "Seulement si elle est en buyer's call"],
+      "correctIndex": 1,
+      "explanation": "Tant que le prix n'est pas fixé, le contrat ne porte que la base : il n'entre pas dans la position flat."
+    },
+    {
+      "id": "l2_quiz_fixation",
+      "type": "quiz",
+      "question": "Stock acheté à juillet −150, vendu juillet +120. Le client fixe à 2 380. Quel est le gain par tonne, hors coûts ?",
+      "options": ["120 USD/t", "220 USD/t", "270 USD/t", "Il dépend du niveau de fixation"],
+      "correctIndex": 2,
+      "explanation": "Base vendue − base achetée = 120 − (−150) = 270 USD/t. Le niveau de fixation ne compte pas."
+    },
+    {
+      "id": "l2_quiz_position_flat",
+      "type": "quiz",
+      "question": "300 t de stock à prix fixe, 120 t vendues à prix fixe, 150 t vendues en différentiel non fixé, 15 lots de futures vendus. Position flat ?",
+      "options": ["Long 30 t", "Short 30 t", "Short 120 t", "Long 180 t"],
+      "correctIndex": 0,
+      "explanation": "+300 − 120 − 150 (futures) = +30 t : LDC est long, il perd si le prix baisse. Le différentiel non fixé n'entre pas dans le calcul."
+    }
+  ]
+}

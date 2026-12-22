@@ -1,0 +1,86 @@
+{
+  "lesson": 4,
+  "title": "MTM, appels de marge et volatilité du P&L",
+  "cards": [
+    {
+      "id": "l4_definition_mtm",
+      "type": "flashcard",
+      "front": "Qu'est-ce que le MTM ?",
+      "back": "Le mark-to-market revalorise une position ouverte au prix du marché du jour : (prix de marché − prix du contrat) × tonnage pour un achat, l'inverse pour une vente."
+    },
+    {
+      "id": "l4_stock_juste_valeur",
+      "type": "flashcard",
+      "front": "Comment un négociant valorise-t-il son stock ?",
+      "back": "À la juste valeur diminuée des coûts de vente (exception prévue par IAS 2 pour les négociants de matières premières), et non au coût. À vérifier chez LDC avec la comptabilité."
+    },
+    {
+      "id": "l4_valeur_marche_stock",
+      "type": "flashcard",
+      "front": "Prix de marché d'un stock physique ?",
+      "back": "Le future du jour + la base de marché de sa qualité et de son lieu."
+    },
+    {
+      "id": "l4_base_estimee",
+      "type": "flashcard",
+      "front": "Pourquoi la base de marché est-elle un point de contrôle ?",
+      "back": "Le future est publié par la bourse chaque soir, mais la base n'est cotée nulle part : les traders l'estiment. Un changement d'estimation crée du P&L sans transaction."
+    },
+    {
+      "id": "l4_marge_initiale",
+      "type": "flashcard",
+      "front": "Marge initiale ?",
+      "back": "Un dépôt de garantie versé à l'ouverture d'une position sur futures et rendu à la fermeture. La bourse le fixe et le modifie selon la volatilité."
+    },
+    {
+      "id": "l4_marge_variation",
+      "type": "flashcard",
+      "front": "Marge de variation ?",
+      "back": "Le MTM du jour des futures, réglé en cash chaque jour. Le physique, lui, ne s'encaisse qu'à la vente."
+    },
+    {
+      "id": "l4_pl_vs_tresorerie",
+      "type": "flashcard",
+      "front": "Une couverture parfaite protège-t-elle la trésorerie ?",
+      "back": "Non. Elle neutralise le prix flat dans le P&L, mais quand le prix monte, un short paie ses appels de marge chaque jour alors que le gain sur le stock n'est encaissé qu'à la vente."
+    },
+    {
+      "id": "l4_volatilite",
+      "type": "flashcard",
+      "front": "Pourquoi le P&L d'un négociant couvert reste-t-il volatil ?",
+      "back": "La base bouge ; la base de marché est estimée ; tout n'est pas valorisé de la même façon ; le latent se retourne ; le change revalorise les achats en UGX non payés."
+    },
+    {
+      "id": "l4_quiz_mtm_stock",
+      "type": "quiz",
+      "question": "Stock de 100 t acheté à 2 500 (mars −150). Le mars cote 2 779 et la base de marché reste à −150. MTM du stock ?",
+      "options": ["+12 900 USD", "+27 900 USD", "−12 900 USD", "0"],
+      "correctIndex": 0,
+      "explanation": "Valeur de marché : 2 779 − 150 = 2 629. (2 629 − 2 500) × 100 t = +12 900 USD."
+    },
+    {
+      "id": "l4_quiz_pl_total",
+      "type": "quiz",
+      "question": "Même stock, couvert par 10 lots mars vendus à 2 650. La base de marché passe de −150 à −200. P&L total ?",
+      "options": ["0", "−5 000 USD", "+7 900 USD", "−12 900 USD"],
+      "correctIndex": 1,
+      "explanation": "Le P&L d'un stock couvert vaut la variation de base × tonnage : −50 × 100 t = −5 000 USD."
+    },
+    {
+      "id": "l4_quiz_appel_marge",
+      "type": "quiz",
+      "question": "LDC est short 20 lots à 2 650. Le cours de compensation passe à 2 700. Que se passe-t-il ?",
+      "options": ["LDC reçoit 10 000 USD", "LDC paie 10 000 USD", "LDC paie 1 000 USD", "Rien avant la fermeture"],
+      "correctIndex": 1,
+      "explanation": "Le cours monte de 50 contre un short : 50 × 200 t = 10 000 USD à verser le jour même."
+    },
+    {
+      "id": "l4_quiz_differentiel_mtm",
+      "type": "quiz",
+      "question": "LDC a vendu 100 t « juillet +120 », non fixées. Une vente identique se ferait aujourd'hui à juillet +90. MTM ?",
+      "options": ["+3 000 USD", "−3 000 USD", "+12 000 USD", "Il dépend du niveau du juillet"],
+      "correctIndex": 0,
+      "explanation": "LDC a vendu la base 30 USD/t plus cher que le marché actuel : +30 × 100 t = +3 000 USD. Le niveau du juillet ne compte pas tant que le prix n'est pas fixé."
+    }
+  ]
+}

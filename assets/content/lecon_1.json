@@ -1,0 +1,86 @@
+{
+  "lesson": 1,
+  "title": "Physique, papier et couverture",
+  "cards": [
+    {
+      "id": "l1_physique_papier",
+      "type": "flashcard",
+      "front": "Physique ou papier : quelle différence ?",
+      "back": "Le physique est le café réel (qualité, quantité, lieu, période, prix). Le papier, ce sont les contrats financiers standardisés, surtout les futures ICE, qui servent à fixer un prix et à transférer le risque."
+    },
+    {
+      "id": "l1_lot_robusta",
+      "type": "flashcard",
+      "front": "Taille et cotation d'un lot de robusta ICE Londres ?",
+      "back": "10 tonnes, coté en USD par tonne. Un mouvement de 1 USD/t vaut 10 USD par lot."
+    },
+    {
+      "id": "l1_lot_arabica",
+      "type": "flashcard",
+      "front": "Taille et cotation d'un lot d'arabica « C » ICE New York ?",
+      "back": "37 500 livres (environ 17 t), coté en cents US par livre. Un pas de 0,05 c/lb vaut 18,75 USD par lot."
+    },
+    {
+      "id": "l1_echeances_robusta",
+      "type": "flashcard",
+      "front": "Les échéances du robusta ICE Londres ?",
+      "back": "Janvier, mars, mai, juillet, septembre, novembre. Il n'y a pas d'échéance en février, avril, juin, août, octobre ni décembre."
+    },
+    {
+      "id": "l1_conversion_arabica",
+      "type": "flashcard",
+      "front": "Comment convertir un prix d'arabica en c/lb en USD/t ?",
+      "back": "Multiplier par 22,0462. Par exemple, 270 c/lb ≈ 5 950 USD/t."
+    },
+    {
+      "id": "l1_regle_couverture",
+      "type": "flashcard",
+      "front": "La règle de base de la couverture ?",
+      "back": "Une position physique se couvre par une position papier de sens contraire. Stock acheté non vendu : on vend des futures. Café vendu à prix fixe non acheté : on achète des futures."
+    },
+    {
+      "id": "l1_future_option",
+      "type": "flashcard",
+      "front": "Acheter un future ou acheter une option d'achat ?",
+      "back": "Le future est un engagement à acheter à un prix fixé, sans pouvoir renoncer. L'option (call) est un droit, sans obligation, payé d'avance par une prime."
+    },
+    {
+      "id": "l1_pourquoi_couvrir",
+      "type": "flashcard",
+      "front": "Quatre raisons pour lesquelles un négociant se couvre ?",
+      "back": "Les prix bougent beaucoup ; les marges sont fines (2 à 4 %) ; son métier n'est pas de parier sur le prix ; les banques financent mal un stock non couvert."
+    },
+    {
+      "id": "l1_quiz_sens_short",
+      "type": "quiz",
+      "question": "LDC a vendu 10 lots de robusta. Le prix baisse de 100 USD/t. Que se passe-t-il pour ses futures ?",
+      "options": ["Il gagne 10 000 USD", "Il perd 10 000 USD", "Il gagne 1 000 USD", "Il perd 1 000 USD"],
+      "correctIndex": 0,
+      "explanation": "Un short gagne quand le prix baisse : 100 USD/t × 100 t = 10 000 USD."
+    },
+    {
+      "id": "l1_quiz_echeance_avril",
+      "type": "quiz",
+      "question": "Une vente physique est prévue fin avril. Sur quelle échéance robusta se couvrir ?",
+      "options": ["Avril", "Mars", "Mai", "Juillet"],
+      "correctIndex": 2,
+      "explanation": "Il n'y a pas d'échéance avril, et mars entre en livraison fin février : on prend mai."
+    },
+    {
+      "id": "l1_quiz_vente_prix_fixe",
+      "type": "quiz",
+      "question": "LDC vend 50 t à prix fixe sans avoir encore acheté le café. Quelle est sa position physique et sa couverture ?",
+      "options": ["Long physique, il vend des futures", "Short physique, il achète des futures", "Short physique, il vend des futures", "Pas de position, rien à couvrir"],
+      "correctIndex": 1,
+      "explanation": "Il devra acheter le café plus tard : il perd si le prix monte. Il est short physique et se couvre en achetant des futures."
+    },
+    {
+      "id": "l1_quiz_ce_qui_reste",
+      "type": "quiz",
+      "question": "Une fois le stock couvert, à quoi le négociant reste-t-il exposé ?",
+      "options": ["Au prix flat", "À la base", "À rien", "Uniquement au change"],
+      "correctIndex": 1,
+      "explanation": "La couverture neutralise le prix flat ; il reste l'écart entre le prix physique et le future, la base."
+    }
+  ]
+}
