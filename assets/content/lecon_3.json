@@ -1,0 +1,86 @@
+{
+  "lesson": 3,
+  "title": "Rolls de futures",
+  "cards": [
+    {
+      "id": "l3_definition_roll",
+      "type": "flashcard",
+      "front": "Rouler une couverture short, concrètement ?",
+      "back": "Racheter l'échéance proche et revendre l'échéance suivante, pour la même quantité, en un seul ordre de spread (par exemple « mars/mai »)."
+    },
+    {
+      "id": "l3_pourquoi_rouler",
+      "type": "flashcard",
+      "front": "Trois raisons de rouler une couverture ?",
+      "back": "La vente du physique est repoussée ; l'échéance approche de sa période de livraison ; un client en différentiel n'a pas fixé à temps."
+    },
+    {
+      "id": "l3_contango",
+      "type": "flashcard",
+      "front": "Contango ?",
+      "back": "L'échéance lointaine est plus chère que la proche. C'est la forme « normale » : elle rémunère le coût de détention du café (stockage, assurance, financement)."
+    },
+    {
+      "id": "l3_backwardation",
+      "type": "flashcard",
+      "front": "Backwardation ?",
+      "back": "L'échéance proche est plus chère que la lointaine : le marché paie pour avoir du café tout de suite, signe d'une offre tendue à court terme."
+    },
+    {
+      "id": "l3_effet_roll_short",
+      "type": "flashcard",
+      "front": "Pour un stock couvert (short futures), le roll coûte ou rapporte ?",
+      "back": "Il rapporte en contango (on revend plus cher qu'on ne rachète) et coûte en backwardation. C'est l'inverse pour une couverture long."
+    },
+    {
+      "id": "l3_base_reexprimee",
+      "type": "flashcard",
+      "front": "Que devient la base achetée après un roll ?",
+      "back": "Elle se réexprime sur la nouvelle échéance : base sur l'ancienne + écart (proche − lointaine). Achetée mars −150, roulée en backwardation de 40 : mai −110."
+    },
+    {
+      "id": "l3_roll_realise",
+      "type": "flashcard",
+      "front": "Pourquoi un roll trouble-t-il un P&L réalisé ?",
+      "back": "La jambe rachetée passe du latent au réalisé alors que le stock qu'elle couvrait n'est pas vendu. Il faut toujours lire physique et futures ensemble."
+    },
+    {
+      "id": "l3_risque_spread",
+      "type": "flashcard",
+      "front": "Qu'est-ce que le risque de spread (ou calendaire) ?",
+      "back": "Le risque que l'écart entre deux échéances bouge avant le roll. Un stock couvert sur mai mais vendu sur juillet est neutre en flat, mais exposé au spread mai/juillet."
+    },
+    {
+      "id": "l3_quiz_forme",
+      "type": "quiz",
+      "question": "Le mai cote 2 550 et le juillet 2 520. Quelle est la forme de la courbe ?",
+      "options": ["Contango", "Backwardation", "Plate", "On ne peut pas savoir"],
+      "correctIndex": 1,
+      "explanation": "L'échéance proche (mai) est plus chère que la lointaine (juillet) : backwardation de 30."
+    },
+    {
+      "id": "l3_quiz_cout_roll",
+      "type": "quiz",
+      "question": "Couverture short de 40 t roulée de mai (2 550) à juillet (2 520). Résultat du roll ?",
+      "options": ["+1 200 USD", "−1 200 USD", "−4 800 USD", "−30 USD"],
+      "correctIndex": 1,
+      "explanation": "On rachète mai à 2 550 et on revend juillet à 2 520 : −30 USD/t × 40 t = −1 200 USD."
+    },
+    {
+      "id": "l3_quiz_roll_long",
+      "type": "quiz",
+      "question": "Couverture long de 50 t (vente à prix fixe), roulée de mars à mai en contango de 25 USD/t. Résultat ?",
+      "options": ["+1 250 USD", "−1 250 USD", "−6 250 USD", "−125 USD"],
+      "correctIndex": 1,
+      "explanation": "On revend mars et on rachète mai 25 USD/t plus cher : −25 × 50 t = −1 250 USD. Tonnes ou lots × 10, jamais les deux."
+    },
+    {
+      "id": "l3_quiz_double_compte",
+      "type": "quiz",
+      "question": "Où le coût d'un roll apparaît-il dans le résultat ?",
+      "options": ["Dans le résultat physique", "Dans les futures", "Dans les deux", "Nulle part"],
+      "correctIndex": 1,
+      "explanation": "Le roll est une opération sur futures. Le retirer aussi du physique, c'est le compter deux fois."
+    }
+  ]
+}
