@@ -1,5 +1,6 @@
 import 'package:markdown/markdown.dart' as md;
 import 'package:material_ui/material_ui.dart';
+import 'package:trading_cafe_revision/features/course/visuals/course_visual.dart';
 
 /// Renders the Markdown subset used by the course: headings, paragraphs,
 /// bold and italic text, inline code, lists (nested) and tables.
@@ -43,9 +44,12 @@ class _Block extends StatelessWidget {
         top: 16,
         child: _Inline(nodes: element.children, style: text.titleMedium),
       ),
-      'p' => _Spaced(
-        child: _Inline(nodes: element.children, style: text.bodyLarge),
-      ),
+      'p' => switch (visualMarker.firstMatch(element.textContent.trim())) {
+        final match? => CourseVisual(name: match.group(1)!),
+        null => _Spaced(
+          child: _Inline(nodes: element.children, style: text.bodyLarge),
+        ),
+      },
       'ul' || 'ol' => _Spaced(child: _MarkdownList(element: element)),
       'table' => _Spaced(child: _MarkdownTable(element: element)),
       'hr' => const Divider(height: 24),

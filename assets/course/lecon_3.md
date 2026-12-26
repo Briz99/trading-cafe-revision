@@ -40,6 +40,8 @@ Le 11/12/2026, le janvier 27 cotait environ 2 640 et le mars 27 environ 2 650 : 
 
 En contango, le gain de roll d'un stock couvert n'est pas un cadeau : il rémunère le coût de détention du café, et les acheteurs le savent. Une base exprimée sur une échéance lointaine est donc mécaniquement plus faible que sur l'échéance proche.
 
+[[visuel:courbe]]
+
 ### Exemple : la vente est repoussée
 
 Reprenons nos 100 t achetées le 11/12 à 2 500 USD/t, couvertes par 10 lots mars vendus à 2 650 (base −150 vs mars), avec 120 USD/t de coûts. Le torréfacteur de Hambourg repousse son achat à avril : le stock doit rester couvert après mars.

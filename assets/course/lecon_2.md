@@ -22,6 +22,8 @@ Les trois réflexes : un lot fait 10 t ; on ne se couvre que sur des échéances
 
 La base dépend du **lieu**, de la **qualité**, de l'**origine** et de la **période**. Entre Kampala et Hambourg, elle passe de −150 à +50 : ces 200 USD/t paient les coûts (120) et laissent la marge (80).
 
+[[visuel:escalier-base]]
+
 ### Prix fixe ou différentiel
 
 - **Prix fixe** (*flat price*), par exemple 2 700 USD/t : les deux parties sont exposées au prix dès la signature.
