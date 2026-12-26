@@ -1,6 +1,7 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:trading_cafe_revision/core/clock.dart';
+import 'package:trading_cafe_revision/core/course/course_index.dart';
 import 'package:trading_cafe_revision/core/exercises/exercise_catalog.dart';
 import 'package:trading_cafe_revision/core/exercises/mistake_code.dart';
 import 'package:trading_cafe_revision/core/progress/progress_snapshot.dart';
@@ -9,6 +10,7 @@ import 'package:trading_cafe_revision/core/settings/app_settings.dart';
 import 'package:trading_cafe_revision/core/srs/review_schedule.dart';
 import 'package:trading_cafe_revision/data/backup_files.dart';
 import 'package:trading_cafe_revision/data/content_loader.dart';
+import 'package:trading_cafe_revision/data/course_loader.dart';
 import 'package:trading_cafe_revision/data/progress_store.dart';
 import 'package:trading_cafe_revision/data/reminder_service.dart';
 import 'package:trading_cafe_revision/data/settings_store.dart';
@@ -44,6 +46,11 @@ final studyItemsProvider = FutureProvider<List<StudyItem>>((ref) async {
     for (final generator in exerciseCatalog) ExerciseItem(generator),
   ];
 });
+
+/// The course to read, one lesson per bundled Markdown file.
+final courseProvider = FutureProvider<List<CourseLesson>>(
+  (ref) => loadCourse(ref.watch(assetBundleProvider)),
+);
 
 final progressProvider =
     AsyncNotifierProvider<ProgressNotifier, ProgressSnapshot>(

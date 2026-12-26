@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:trading_cafe_revision/features/simulators/bridge_simulator_screen.dart';
 import 'package:trading_cafe_revision/features/simulators/hedge_simulator_screen.dart';
 import 'package:trading_cafe_revision/features/simulators/margin_simulator_screen.dart';
 import 'package:trading_cafe_revision/features/simulators/roll_simulator_screen.dart';
@@ -31,6 +32,12 @@ class SimulatorsScreen extends StatelessWidget {
         subtitle: 'Leçon 4 · P&L couvert contre trésorerie',
         icon: Icons.account_balance_wallet_outlined,
         screen: MarginSimulatorScreen(),
+      ),
+      const _SimulatorCard(
+        title: 'Pont budget-réel',
+        subtitle: 'Leçon 6 · volume, base, rolls, MTM, change, financement',
+        icon: Icons.waterfall_chart,
+        screen: BridgeSimulatorScreen(),
       ),
     ],
   );
