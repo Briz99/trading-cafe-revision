@@ -41,6 +41,28 @@ jobs:
           channel: stable
           cache: true
       - run: flutter pub get
+      - name: Install the release signing key
+        env:
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          IS_RELEASE: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
+        run: |
+          if [ -z "$KEYSTORE_BASE64" ]; then
+            if [ "$IS_RELEASE" = "true" ]; then
+              echo "::error::Secrets de signature absents : un APK publié doit être signé avec la clé fixe (voir README)."
+              exit 1
+            fi
+            echo "::warning::Secrets de signature absents : APK signé avec une clé de test."
+            exit 0
+          fi
+          echo "$KEYSTORE_BASE64" | base64 --decode > android/app/upload-keystore.jks
+          cat > android/key.properties <<EOF
+          storeFile=upload-keystore.jks
+          storePassword=$KEYSTORE_PASSWORD
+          keyAlias=$KEY_ALIAS
+          keyPassword=$KEYSTORE_PASSWORD
+          EOF
       - name: Build APK
         run: flutter build apk --release --build-number=${{ github.run_number }}
       - name: Publish release
