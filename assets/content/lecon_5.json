@@ -1,0 +1,86 @@
+{
+  "lesson": 5,
+  "title": "Comptabilité de couverture IFRS 9",
+  "cards": [
+    {
+      "id": "l5_but",
+      "type": "flashcard",
+      "front": "Que change la comptabilité de couverture au résultat ?",
+      "back": "Rien au résultat économique : elle change le moment où le résultat de l'élément couvert et celui de la couverture apparaissent, pour qu'ils tombent dans la même période."
+    },
+    {
+      "id": "l5_decalage",
+      "type": "flashcard",
+      "front": "D'où vient le décalage comptable qu'elle corrige ?",
+      "back": "Les futures sont toujours valorisés au marché par le résultat ; si l'élément couvert ne l'est pas (stock au coût, contrat own use, transaction future), le P&L n'affiche qu'une jambe."
+    },
+    {
+      "id": "l5_couverture_economique",
+      "type": "flashcard",
+      "front": "Pourquoi un négociant tout au marché n'en a-t-il pas besoin ?",
+      "back": "Stocks à la juste valeur (IAS 2) et contrats à terme traités comme dérivés bougent dans le P&L en même temps que les futures : c'est une couverture économique, sans décalage."
+    },
+    {
+      "id": "l5_own_use",
+      "type": "flashcard",
+      "front": "Qu'est-ce qu'un contrat « own use » ?",
+      "back": "Un contrat d'achat ou de vente physique conclu pour les besoins propres de l'entreprise : ce n'est pas un dérivé, il n'est pas valorisé au marché. IFRS 9 permet de le désigner à la juste valeur pour éviter un décalage."
+    },
+    {
+      "id": "l5_juste_valeur",
+      "type": "flashcard",
+      "front": "Couverture de juste valeur : comment ça marche ?",
+      "back": "Le dérivé passe au résultat, et l'élément couvert (actif, passif ou engagement ferme) est réévalué au résultat pour le seul risque couvert. Les deux se compensent."
+    },
+    {
+      "id": "l5_flux",
+      "type": "flashcard",
+      "front": "Couverture de flux de trésorerie : comment ça marche ?",
+      "back": "La partie efficace du dérivé va en capitaux propres (OCI, réserve de couverture), puis est recyclée en résultat quand la transaction couverte touche le résultat. La partie inefficace va directement au résultat."
+    },
+    {
+      "id": "l5_composante",
+      "type": "flashcard",
+      "front": "Peut-on couvrir seulement le prix ICE d'un café physique ?",
+      "back": "Oui : IFRS 9 permet de désigner une composante de risque si elle est identifiable séparément et mesurable de façon fiable, comme le future de référence. La base reste alors non couverte."
+    },
+    {
+      "id": "l5_conditions",
+      "type": "flashcard",
+      "front": "Les trois conditions d'efficacité d'IFRS 9 ?",
+      "back": "Une relation économique entre l'élément couvert et l'instrument ; un risque de crédit qui ne domine pas ; un ratio de couverture cohérent avec les quantités réellement gérées."
+    },
+    {
+      "id": "l5_quiz_80_125",
+      "type": "quiz",
+      "question": "Sous IFRS 9, une couverture doit-elle rester entre 80 et 125 % d'efficacité ?",
+      "options": ["Oui, sinon elle est arrêtée", "Non, ce seuil venait de l'ancienne norme IAS 39", "Oui, mais seulement à la clôture annuelle", "Seulement pour les couvertures de change"],
+      "correctIndex": 1,
+      "explanation": "IFRS 9 a supprimé ce seuil : l'efficacité s'apprécie de façon prospective, et l'inefficacité réelle est mesurée et passée au résultat."
+    },
+    {
+      "id": "l5_quiz_oci",
+      "type": "quiz",
+      "question": "Le contrat de change gagne 20 000 USD, le dérivé hypothétique varie de −19 200 USD. Combien va en OCI ?",
+      "options": ["20 000 USD", "19 200 USD", "800 USD", "0"],
+      "correctIndex": 1,
+      "explanation": "Le plus petit des deux en valeur absolue va en OCI : 19 200 USD. Les 800 USD restants vont au résultat."
+    },
+    {
+      "id": "l5_quiz_documentation",
+      "type": "quiz",
+      "question": "Quand doit-on documenter une relation de couverture ?",
+      "options": ["À la clôture du mois", "À sa mise en place", "Quand l'inefficacité dépasse un seuil", "À tout moment, avec effet rétroactif"],
+      "correctIndex": 1,
+      "explanation": "La désignation et la documentation se font au départ, jamais après coup : objectif, instrument, élément couvert, risque, méthode d'efficacité et ratio."
+    },
+    {
+      "id": "l5_quiz_besoin",
+      "type": "quiz",
+      "question": "Dans quel cas la comptabilité de couverture évite-t-elle un décalage ?",
+      "options": ["Stock de négoce à la juste valeur couvert par des futures", "Ventes en euros prévues couvertes par du change à terme", "Futures achetés sans élément couvert", "Aucun de ces cas"],
+      "correctIndex": 1,
+      "explanation": "Des ventes futures n'existent pas encore dans les comptes : sans couverture de flux, le gain ou la perte de change passerait seul au résultat."
+    }
+  ]
+}

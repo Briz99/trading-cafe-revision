@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/misc.dart';
 import 'package:trading_cafe_revision/app/providers.dart';
 import 'package:trading_cafe_revision/core/clock.dart';
 import 'package:trading_cafe_revision/core/content/study_card.dart';
+import 'package:trading_cafe_revision/core/course/course_index.dart';
 import 'package:trading_cafe_revision/core/exercises/generators/futures_result_generator.dart';
 import 'package:trading_cafe_revision/core/session/study_item.dart';
 import 'package:trading_cafe_revision/data/progress_store.dart';
@@ -73,6 +74,7 @@ List<Override> testOverrides({
   InMemorySettingsStore? settingsStore,
   FakeReminderService? reminder,
   List<StudyItem> items = sampleItems,
+  List<CourseLesson> course = const [],
 }) => [
   progressStoreProvider.overrideWithValue(
     progressStore ?? InMemoryProgressStore(),
@@ -83,4 +85,5 @@ List<Override> testOverrides({
   reminderServiceProvider.overrideWithValue(reminder ?? FakeReminderService()),
   clockProvider.overrideWithValue(FixedClock(now ?? DateTime(2027, 1, 1, 9))),
   studyItemsProvider.overrideWith((ref) async => items),
+  courseProvider.overrideWith((ref) async => course),
 ];
