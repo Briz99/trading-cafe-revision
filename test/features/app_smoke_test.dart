@@ -1,8 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:trading_cafe_revision/app/app.dart';
-import 'package:trading_cafe_revision/app/providers.dart';
-import 'package:trading_cafe_revision/data/progress_store.dart';
 
 import '../helpers/fakes.dart';
 
@@ -11,14 +9,7 @@ void main() {
     tester,
   ) async {
     await tester.pumpWidget(
-      ProviderScope(
-        overrides: [
-          progressStoreProvider.overrideWithValue(InMemoryProgressStore()),
-          clockProvider.overrideWithValue(FixedClock(DateTime.utc(2027, 2))),
-          studyItemsProvider.overrideWith((ref) async => sampleItems),
-        ],
-        child: const RevisionApp(),
-      ),
+      ProviderScope(overrides: testOverrides(), child: const RevisionApp()),
     );
     await tester.pumpAndSettle();
 
@@ -36,15 +27,20 @@ void main() {
     expect(find.text(sampleQuiz.question), findsOneWidget);
   });
 
+  testWidgets('the home shows the countdown and the daily goal', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      ProviderScope(overrides: testOverrides(), child: const RevisionApp()),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('J-18 avant Kampala'), findsOneWidget);
+    expect(find.text('Objectif du jour : 0 / 20 réponses'), findsOneWidget);
+  });
+
   testWidgets('the progress tab lists lesson 1', (tester) async {
     await tester.pumpWidget(
-      ProviderScope(
-        overrides: [
-          progressStoreProvider.overrideWithValue(InMemoryProgressStore()),
-          studyItemsProvider.overrideWith((ref) async => sampleItems),
-        ],
-        child: const RevisionApp(),
-      ),
+      ProviderScope(overrides: testOverrides(), child: const RevisionApp()),
     );
     await tester.pumpAndSettle();
     await tester.tap(find.text('Progression').last);

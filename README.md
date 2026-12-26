@@ -9,8 +9,8 @@ aléatoirement, avec répétition espacée et diagnostic des erreurs typiques.
 | Dossier | Contenu |
 | --- | --- |
 | `lib/app/` | Application, onglets et providers Riverpod (injection des dépendances) |
-| `lib/features/` | Écrans : accueil, séance (fiches, quiz, calculs), progression |
-| `lib/data/` | Lecture des fiches embarquées et stockage local de la progression |
+| `lib/features/` | Écrans : accueil (objectif du jour, compte à rebours), séance, entraînement libre, simulateurs, progression, réglages |
+| `lib/data/` | Fiches embarquées, stockage local (progression, réglages), rappel quotidien, fichiers de sauvegarde |
 | `lib/core/session/` | Planification des séances (éléments dus, puis nouveaux) |
 | `lib/core/progress/` | Historique de révision, statistiques par leçon et par type d'erreur |
 | `lib/core/exercises/` | Générateurs d'exercices (Dart pur), vérification des réponses, diagnostic d'erreurs |

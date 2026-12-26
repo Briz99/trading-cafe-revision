@@ -61,10 +61,16 @@ class ReviewState {
       other.repetitions == repetitions &&
       other.easeFactor == easeFactor &&
       other.intervalDays == intervalDays &&
-      other.dueAt == dueAt;
+      // Same instant, whether stored as local time or UTC.
+      other.dueAt.isAtSameMomentAs(dueAt);
 
   @override
-  int get hashCode => Object.hash(repetitions, easeFactor, intervalDays, dueAt);
+  int get hashCode => Object.hash(
+    repetitions,
+    easeFactor,
+    intervalDays,
+    dueAt.microsecondsSinceEpoch,
+  );
 }
 
 /// Next state after a review graded [grade] at [now] (SM-2 algorithm).

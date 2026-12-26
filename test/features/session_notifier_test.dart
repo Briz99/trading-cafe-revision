@@ -1,6 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:trading_cafe_revision/app/providers.dart';
 import 'package:trading_cafe_revision/core/exercises/exercise.dart';
 import 'package:trading_cafe_revision/core/exercises/number_format.dart';
 import 'package:trading_cafe_revision/core/progress/progress_snapshot.dart';
@@ -11,6 +10,8 @@ import 'package:trading_cafe_revision/features/session/session_state.dart';
 
 import '../helpers/fakes.dart';
 
+const daily = DailySessionRequest();
+
 void main() {
   late InMemoryProgressStore store;
   late ProviderContainer container;
@@ -18,16 +19,16 @@ void main() {
   setUp(() {
     store = InMemoryProgressStore();
     container = ProviderContainer.test(
-      overrides: [
-        progressStoreProvider.overrideWithValue(store),
-        clockProvider.overrideWithValue(FixedClock(DateTime.utc(2027, 2))),
-        studyItemsProvider.overrideWith((ref) async => sampleItems),
-      ],
+      overrides: testOverrides(
+        progressStore: store,
+        now: DateTime.utc(2027, 2),
+      ),
     );
   });
 
-  Future<SessionState> session() => container.read(sessionProvider.future);
-  SessionNotifier notifier() => container.read(sessionProvider.notifier);
+  Future<SessionState> session() =>
+      container.read(sessionProvider(daily).future);
+  SessionNotifier notifier() => container.read(sessionProvider(daily).notifier);
   ProgressSnapshot saved() => ProgressSnapshot.fromJson(store.document!);
 
   test('a first session introduces new items in content order', () async {
