@@ -9,16 +9,25 @@ import 'package:trading_cafe_revision/features/session/widgets/session_summary_v
 import 'package:trading_cafe_revision/features/shared/async_views.dart';
 
 class SessionScreen extends ConsumerWidget {
-  const new({super.key});
+  const new({this.request = const DailySessionRequest(), super.key});
+
+  final SessionRequest request;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) => Scaffold(
-    appBar: AppBar(title: const Text('Séance')),
+    appBar: AppBar(
+      title: Text(
+        request is PracticeSessionRequest ? 'Entraînement libre' : 'Séance',
+      ),
+    ),
     body: SafeArea(
-      child: switch (ref.watch(sessionProvider)) {
-        AsyncData(:final value) => _SessionBody(session: value),
+      child: switch (ref.watch(sessionProvider(request))) {
+        AsyncData(:final value) => _SessionBody(
+          request: request,
+          session: value,
+        ),
         AsyncError() => RetryView(
-          onRetry: () => ref.invalidate(sessionProvider),
+          onRetry: () => ref.invalidate(sessionProvider(request)),
         ),
         _ => const LoadingView(),
       },
@@ -27,8 +36,9 @@ class SessionScreen extends ConsumerWidget {
 }
 
 class _SessionBody extends StatelessWidget {
-  const new({required this.session});
+  const new({required this.request, required this.session});
 
+  final SessionRequest request;
   final SessionState session;
 
   @override
@@ -46,6 +56,7 @@ class _SessionBody extends StatelessWidget {
             child: _EntryView(
               // A new key per position resets typed answers between entries.
               key: ValueKey(session.position),
+              request: request,
               entry: session.current,
               stage: session.stage,
             ),
@@ -57,14 +68,20 @@ class _SessionBody extends StatelessWidget {
 }
 
 class _EntryView extends ConsumerWidget {
-  const new({required this.entry, required this.stage, super.key});
+  const new({
+    required this.request,
+    required this.entry,
+    required this.stage,
+    super.key,
+  });
 
+  final SessionRequest request;
   final SessionEntry entry;
   final EntryStage stage;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final notifier = ref.read(sessionProvider.notifier);
+    final notifier = ref.read(sessionProvider(request).notifier);
     return switch (entry) {
       FlashcardEntry(:final card) => FlashcardPanel(
         card: card,

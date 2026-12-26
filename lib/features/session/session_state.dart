@@ -1,7 +1,8 @@
-import 'package:meta/meta.dart';
+import 'package:flutter/foundation.dart';
 import 'package:trading_cafe_revision/core/content/study_card.dart';
 import 'package:trading_cafe_revision/core/exercises/answer_checker.dart';
 import 'package:trading_cafe_revision/core/exercises/exercise.dart';
+import 'package:trading_cafe_revision/core/session/practice_planner.dart';
 import 'package:trading_cafe_revision/core/session/study_item.dart';
 
 /// One step of a session, ready to display.
@@ -122,5 +123,45 @@ class SessionState {
     stage: stage ?? this.stage,
     answered: answered ?? this.answered,
     correct: correct ?? this.correct,
+  );
+}
+
+/// What kind of session to run.
+@immutable
+sealed class SessionRequest {
+  const new();
+}
+
+/// The spaced-repetition session of the day: due items, then new ones.
+final class DailySessionRequest extends SessionRequest {
+  const new();
+
+  @override
+  bool operator ==(Object other) => other is DailySessionRequest;
+
+  @override
+  int get hashCode => (DailySessionRequest).hashCode;
+}
+
+/// Free practice: chosen lessons and kinds, outside the review schedule.
+final class PracticeSessionRequest extends SessionRequest {
+  const new({required this.lessons, required this.kinds, required this.size});
+
+  final Set<int> lessons;
+  final Set<ItemKind> kinds;
+  final int size;
+
+  @override
+  bool operator ==(Object other) =>
+      other is PracticeSessionRequest &&
+      other.size == size &&
+      setEquals(other.lessons, lessons) &&
+      setEquals(other.kinds, kinds);
+
+  @override
+  int get hashCode => Object.hash(
+    size,
+    Object.hashAllUnordered(lessons),
+    Object.hashAllUnordered(kinds),
   );
 }

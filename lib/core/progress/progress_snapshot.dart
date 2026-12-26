@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:meta/meta.dart';
+import 'package:trading_cafe_revision/core/calendar.dart';
 import 'package:trading_cafe_revision/core/exercises/mistake_code.dart';
 import 'package:trading_cafe_revision/core/srs/review_schedule.dart';
 
@@ -26,6 +27,7 @@ class ProgressSnapshot {
     this.states = const {},
     this.stats = const {},
     this.mistakes = const {},
+    this.dailyAnswers = const {},
   });
 
   /// Reads a saved snapshot. Total: a malformed entry is skipped rather than
@@ -42,8 +44,12 @@ class ProgressSnapshot {
       states: _readStates(decoded['states']),
       stats: _readStats(decoded['stats']),
       mistakes: _readMistakes(decoded['mistakes']),
+      dailyAnswers: _readDaily(decoded['daily']),
     );
   }
+
+  /// Days of answer history kept for the daily goal.
+  static const dailyHistoryDays = 90;
 
   /// Review schedule per study item id.
   final Map<String, ReviewState> states;
@@ -53,6 +59,13 @@ class ProgressSnapshot {
   /// How often each typical mistake was made.
   final Map<MistakeCode, int> mistakes;
 
+  /// Answers given per local day (`yyyy-mm-dd`), spaced reviews and free
+  /// practice together.
+  final Map<String, int> dailyAnswers;
+
+  /// Answers given on [now]'s local day.
+  int answersOn(DateTime now) => dailyAnswers[dayKey(now)] ?? 0;
+
   /// The snapshot after one review of [itemId]. Pure.
   ProgressSnapshot recordReview({
     required String itemId,
@@ -61,19 +74,58 @@ class ProgressSnapshot {
     List<MistakeCode> mistakesMade = const [],
   }) {
     final previous = states[itemId] ?? ReviewState.initial(now);
+    return _withAnswer(
+      itemId: itemId,
+      wasCorrect: grade != ReviewGrade.again,
+      now: now,
+      mistakesMade: mistakesMade,
+      states: {...states, itemId: review(previous, grade, now)},
+    );
+  }
+
+  /// The snapshot after a free-practice answer: counted in the statistics
+  /// and the daily goal, but the review schedule is left untouched. Pure.
+  ProgressSnapshot recordPractice({
+    required String itemId,
+    required bool wasCorrect,
+    required DateTime now,
+    List<MistakeCode> mistakesMade = const [],
+  }) => _withAnswer(
+    itemId: itemId,
+    wasCorrect: wasCorrect,
+    now: now,
+    mistakesMade: mistakesMade,
+    states: states,
+  );
+
+  ProgressSnapshot _withAnswer({
+    required String itemId,
+    required bool wasCorrect,
+    required DateTime now,
+    required List<MistakeCode> mistakesMade,
+    required Map<String, ReviewState> states,
+  }) {
     final updatedMistakes = {...mistakes};
     for (final code in mistakesMade) {
       updatedMistakes[code] = (updatedMistakes[code] ?? 0) + 1;
     }
+    final today = dayKey(now);
+    final oldest = dayKey(now.subtract(const Duration(days: dailyHistoryDays)));
     return ProgressSnapshot(
-      states: {...states, itemId: review(previous, grade, now)},
+      states: states,
       stats: {
         ...stats,
         itemId: (stats[itemId] ?? const ItemStats()).add(
-          wasCorrect: grade != ReviewGrade.again,
+          wasCorrect: wasCorrect,
         ),
       },
       mistakes: updatedMistakes,
+      dailyAnswers: {
+        for (final MapEntry(:key, :value) in dailyAnswers.entries)
+          // Day keys sort as text: keep only the recent ones.
+          if (key.compareTo(oldest) > 0) key: value,
+        today: answersOn(now) + 1,
+      },
     );
   }
 
@@ -95,6 +147,7 @@ class ProgressSnapshot {
     'mistakes': {
       for (final MapEntry(:key, :value) in mistakes.entries) key.name: value,
     },
+    'daily': dailyAnswers,
   });
 }
 
@@ -130,4 +183,10 @@ Map<MistakeCode, int> _readMistakes(Object? raw) => {
   if (raw is Map<String, Object?>)
     for (final code in MistakeCode.values)
       if (raw[code.name] case final int count) code: count,
+};
+
+Map<String, int> _readDaily(Object? raw) => {
+  if (raw is Map<String, Object?>)
+    for (final MapEntry(:key, :value) in raw.entries)
+      if (value case final int count) key: count,
 };

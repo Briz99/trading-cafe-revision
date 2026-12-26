@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart';
 import 'package:trading_cafe_revision/app/providers.dart';
 import 'package:trading_cafe_revision/core/content/study_card.dart';
 import 'package:trading_cafe_revision/core/exercises/answer_checker.dart';
@@ -6,20 +7,25 @@ import 'package:trading_cafe_revision/core/exercises/exercise.dart';
 import 'package:trading_cafe_revision/core/exercises/mistake_code.dart';
 import 'package:trading_cafe_revision/core/exercises/number_input.dart';
 import 'package:trading_cafe_revision/core/exercises/random_source.dart';
+import 'package:trading_cafe_revision/core/session/practice_planner.dart';
 import 'package:trading_cafe_revision/core/session/session_planner.dart';
 import 'package:trading_cafe_revision/core/session/study_item.dart';
 import 'package:trading_cafe_revision/core/srs/review_schedule.dart';
 import 'package:trading_cafe_revision/features/session/session_state.dart';
 
-final AsyncNotifierProvider<SessionNotifier, SessionState> sessionProvider =
-    AsyncNotifierProvider.autoDispose<SessionNotifier, SessionState>(
-      SessionNotifier.new,
-    );
+/// One session per request: the daily session or a free practice.
+final AsyncNotifierProviderFamily<SessionNotifier, SessionState, SessionRequest>
+sessionProvider = AsyncNotifierProvider.autoDispose
+    .family<SessionNotifier, SessionState, SessionRequest>(SessionNotifier.new);
 
 /// Drives one review session. Every answer is recorded through
 /// [ProgressNotifier.record] before the screen moves on; a failed item comes
 /// back once at the end of the session.
 class SessionNotifier extends AsyncNotifier<SessionState> {
+  new(this.request);
+
+  final SessionRequest request;
+
   late RandomSource _random;
   final Set<String> _requeued = {};
 
@@ -30,7 +36,21 @@ class SessionNotifier extends AsyncNotifier<SessionState> {
     final snapshot = await ref.read(progressProvider.future);
     final now = ref.read(clockProvider).now();
     _random = RandomSource(now.microsecondsSinceEpoch);
-    final plan = planSession(items: items, states: snapshot.states, now: now);
+    final plan = switch (request) {
+      DailySessionRequest() => planSession(
+        items: items,
+        states: snapshot.states,
+        now: now,
+      ),
+      PracticeSessionRequest(:final lessons, :final kinds, :final size) =>
+        planPractice(
+          items: items,
+          lessons: lessons,
+          kinds: kinds,
+          size: size,
+          random: _random,
+        ),
+    };
     return SessionState(queue: [for (final item in plan) _entryFor(item)]);
   }
 
@@ -126,9 +146,21 @@ class SessionNotifier extends AsyncNotifier<SessionState> {
     SessionEntry entry,
     ReviewGrade grade, {
     List<MistakeCode> mistakes = const [],
-  }) => ref
-      .read(progressProvider.notifier)
-      .record(itemId: entry.item.id, grade: grade, mistakesMade: mistakes);
+  }) {
+    final progress = ref.read(progressProvider.notifier);
+    return switch (request) {
+      DailySessionRequest() => progress.record(
+        itemId: entry.item.id,
+        grade: grade,
+        mistakesMade: mistakes,
+      ),
+      PracticeSessionRequest() => progress.recordPractice(
+        itemId: entry.item.id,
+        wasCorrect: grade != ReviewGrade.again,
+        mistakesMade: mistakes,
+      ),
+    };
+  }
 
   SessionEntry _entryFor(StudyItem item) => switch (item) {
     CardItem(:final Flashcard card) => FlashcardEntry(item, card),
