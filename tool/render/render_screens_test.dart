@@ -6,12 +6,16 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:trading_cafe_revision/core/course/course_index.dart';
+import 'package:trading_cafe_revision/data/market_board_source.dart';
+import 'package:trading_cafe_revision/data/token_store.dart';
 import 'package:trading_cafe_revision/features/converter/converter_screen.dart';
 import 'package:trading_cafe_revision/features/course/course_screen.dart';
 import 'package:trading_cafe_revision/features/course/exercises_screen.dart';
+import 'package:trading_cafe_revision/features/dashboard/dashboard_screen.dart';
 import 'package:trading_cafe_revision/features/simulators/simulators_screen.dart';
 
 import '../../test/helpers/fakes.dart';
+import '../../test/helpers/sample_board.dart';
 import 'render_fonts.dart';
 
 final List<CourseLesson> _lessons = [
@@ -34,6 +38,7 @@ final _shots = <(String, Widget, List<String>)>[
   ),
   ('outils', const Scaffold(body: SimulatorsScreen()), []),
   ('convertisseur', const ConverterScreen(), []),
+  ('tableau-de-bord', const DashboardScreen(), []),
 ];
 
 void main() {
@@ -49,7 +54,12 @@ void main() {
         final key = GlobalKey();
         await tester.pumpWidget(
           ProviderScope(
-            overrides: testOverrides(course: _lessons),
+            overrides: testOverrides(
+              course: _lessons,
+              now: DateTime(2026, 12, 26),
+              tokenStore: InMemoryTokenStore('jeton'),
+              boardSource: FakeMarketBoardSource(const Downloaded(sampleBoard)),
+            ),
             child: RepaintBoundary(
               key: key,
               child: MaterialApp(

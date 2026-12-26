@@ -12,9 +12,11 @@ import 'package:trading_cafe_revision/data/backup_files.dart';
 import 'package:trading_cafe_revision/data/content_loader.dart';
 import 'package:trading_cafe_revision/data/course_loader.dart';
 import 'package:trading_cafe_revision/data/document_store.dart';
+import 'package:trading_cafe_revision/data/market_board_source.dart';
 import 'package:trading_cafe_revision/data/progress_store.dart';
 import 'package:trading_cafe_revision/data/reminder_service.dart';
 import 'package:trading_cafe_revision/data/settings_store.dart';
+import 'package:trading_cafe_revision/data/token_store.dart';
 
 final clockProvider = Provider<Clock>((ref) => const SystemClock());
 
@@ -36,6 +38,21 @@ final reminderServiceProvider = Provider<ReminderService>(
 /// The converter's numbers. Overridden in `main()` and in tests.
 final converterStoreProvider = Provider<DocumentStore>(
   (ref) => throw UnimplementedError('converterStoreProvider non injecté'),
+);
+
+/// The last dashboard file received. Overridden in `main()` and in tests.
+final boardStoreProvider = Provider<DocumentStore>(
+  (ref) => throw UnimplementedError('boardStoreProvider non injecté'),
+);
+
+/// Overridden in `main()` with encrypted storage, and in tests.
+final tokenStoreProvider = Provider<TokenStore>(
+  (ref) => throw UnimplementedError('tokenStoreProvider non injecté'),
+);
+
+/// Overridden in `main()` with GitHub, and in tests.
+final marketBoardSourceProvider = Provider<MarketBoardSource>(
+  (ref) => throw UnimplementedError('marketBoardSourceProvider non injecté'),
 );
 
 final backupFilesProvider = Provider<BackupFiles>(
