@@ -22,6 +22,8 @@ Conversion : **1 c/lb = 22,0462 USD/t**. L'arabica à 270 c/lb vaut environ 5 95
 
 **Les échéances.** Chaque mois de livraison est un contrat à part. Le 11/12/2026, le robusta janvier 27 clôturait vers 2 640 USD/t et le mars 27 vers 2 650. L'ensemble de ces prix forme la **courbe** (leçon 3). Une position doit être fermée ou roulée avant la période de livraison, qui commence quelques jours avant le mois d'échéance (dates exactes dans le calendrier ICE). On se couvre sur l'échéance la plus proche de la date de vente du physique, sans entrer dans la période de livraison.
 
+[[visuel:calendrier]]
+
 **Long ou short.** Acheter un future, c'est être *long* : on gagne si le prix monte. Vendre, c'est être *short* : on gagne s'il baisse. Le résultat vaut la variation de prix multipliée par le tonnage : 1 lot de robusta qui bouge de 100 USD/t donne 1 000 USD.
 
 **Future ou option : engagement ou droit.** Acheter un future, c'est s'engager à acheter à un prix fixé aujourd'hui, pour une date future. On gagne si le prix monte, on perd s'il baisse, sans possibilité de renoncer. Le droit sans l'obligation, c'est une option (un *call* pour acheter, un *put* pour vendre), payée d'avance par une prime. En pratique, on revend le future avant l'échéance et on encaisse la différence, réglée chaque jour par appels de marge (leçon 4).
@@ -37,6 +39,8 @@ Règle de base : **une position physique se couvre par une position papier de se
 
 - Stock acheté, pas encore vendu : *long physique*, donc on **vend** des futures.
 - Café vendu à prix fixe, pas encore acheté : *short physique*, donc on **achète** des futures.
+
+[[visuel:gains]]
 
 ### Exemple : 100 t de robusta ougandais
 

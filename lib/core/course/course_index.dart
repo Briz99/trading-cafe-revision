@@ -92,6 +92,7 @@ const _accents = {
 
 /// Markdown markers removed: bold, italics, code, table pipes, list marks.
 String plainText(String markdown) => markdown
+    .replaceAll(RegExp(r'\[\[visuel:[a-z-]+\]\]'), '')
     .replaceAll(RegExp(r'\*\*|__|`'), '')
     .replaceAll(RegExp(r'(?<=\s|^)\*(?=\S)|(?<=\S)\*(?=\s|$)'), '')
     .replaceAll(RegExp(r'^\s*\|?\s*-{3,}.*$', multiLine: true), '')
