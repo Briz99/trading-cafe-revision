@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:trading_cafe_revision/core/exercises/number_format.dart';
 import 'package:trading_cafe_revision/core/exercises/robusta_calendar.dart';
 import 'package:trading_cafe_revision/core/visuals/forward_curve.dart';
+import 'package:trading_cafe_revision/features/shared/result_colors.dart';
 
 enum _Shape {
   contango('Contango', 30),
@@ -33,21 +34,22 @@ class _ForwardCurveVisualState extends State<ForwardCurveVisual> {
     final colors = Theme.of(context).colorScheme;
     final curve = forwardCurve(nearPrice: 2650, spread: _shape.spread);
     final spread = _shape.spread;
-    final rollColor = spread > 0
-        ? colors.primary
-        : spread < 0
-        ? colors.error
-        : colors.outline;
+    final rollColor = resultColor(context, spread);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        SegmentedButton<_Shape>(
-          segments: [
+        Wrap(
+          spacing: 8,
+          runSpacing: 4,
+          children: [
             for (final shape in _Shape.values)
-              ButtonSegment(value: shape, label: Text(shape.label)),
+              ChoiceChip(
+                label: Text(shape.label),
+                selected: shape == _shape,
+                showCheckmark: false,
+                onSelected: (_) => setState(() => _shape = shape),
+              ),
           ],
-          selected: {_shape},
-          onSelectionChanged: (s) => setState(() => _shape = s.first),
         ),
         const SizedBox(height: 12),
         Semantics(
@@ -75,7 +77,7 @@ class _ForwardCurveVisualState extends State<ForwardCurveVisual> {
             for (final point in curve)
               Expanded(
                 child: Text(
-                  '${monthName(point.month).substring(0, 3)}\n'
+                  '${shortMonthName(point.month)}\n'
                   '${formatNumber(point.price)}',
                   textAlign: TextAlign.center,
                   style: Theme.of(context).textTheme.bodySmall,
@@ -85,7 +87,7 @@ class _ForwardCurveVisualState extends State<ForwardCurveVisual> {
         ),
         const SizedBox(height: 10),
         Text(
-          'Roll de janvier à mars, par tonne :\n'
+          'Roll de janvier à mars, par tonne (la couleur suit le stock) :\n'
           '• stock couvert (short) : ${formatSigned(spread)} USD\n'
           '• vente à prix fixe (long) : ${formatSigned(-spread)} USD',
         ),

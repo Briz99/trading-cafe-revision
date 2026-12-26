@@ -36,6 +36,8 @@ La leçon 4 l’a montré : si l’élément couvert et sa couverture ne sont pa
 
 La comptabilité de couverture corrige ce décalage, à condition de respecter les règles d’IFRS 9.
 
+[[visuel:decalage]]
+
 ### Quand un négociant en a besoin
 
 Chez un négociant dont **tout** est déjà au marché (stocks à la juste valeur selon IAS 2, contrats physiques à terme traités comme dérivés), le physique et les futures bougent ensemble dans le P&L : pas de décalage, donc pas besoin de comptabilité de couverture. On parle de **couverture économique**.
@@ -69,6 +71,8 @@ Le traitement exact chez LDC est à vérifier avec la comptabilité : c’est so
 - La transaction couverte, mesurée par un **dérivé hypothétique** qui reproduit exactement ses conditions, a varié de −19 200 USD.
 - Règle du « plus petit des deux » : **19 200 USD en OCI** (réserve de couverture, dans les capitaux propres) et **800 USD au résultat** (inefficacité).
 - En mars, la vente est encaissée au cours du jour, 1,0400 : chiffre d’affaires 1 040 000 USD. La réserve est recyclée dans le chiffre d’affaires, qui ressort à environ 1 070 000 USD : le cours de 1,0700 a été garanti.
+
+[[visuel:oci]]
 
 ### Les conditions d’IFRS 9
 

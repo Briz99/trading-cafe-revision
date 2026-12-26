@@ -35,9 +35,10 @@ class StepSlider extends StatelessWidget {
       children: [
         Row(
           children: [
-            Expanded(child: Text(label)),
+            Expanded(flex: 3, child: Text(label)),
             const SizedBox(width: 12),
-            Flexible(
+            Expanded(
+              flex: 2,
               child: Text(
                 text,
                 style: Theme.of(context).textTheme.titleSmall,
@@ -82,9 +83,10 @@ class ResultRow extends StatelessWidget {
       padding: const EdgeInsetsDirectional.symmetric(vertical: 4),
       child: Row(
         children: [
-          Expanded(child: Text(label, style: style)),
+          Expanded(flex: 3, child: Text(label, style: style)),
           const SizedBox(width: 12),
-          Flexible(
+          Expanded(
+            flex: 2,
             child: Text(value, style: style, textAlign: TextAlign.end),
           ),
         ],

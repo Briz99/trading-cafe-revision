@@ -20,6 +20,25 @@ const frenchMonthNames = [
   'décembre',
 ];
 
+/// Usual French abbreviations: juin and juillet stay distinct.
+const frenchShortMonthNames = [
+  'janv.',
+  'févr.',
+  'mars',
+  'avr.',
+  'mai',
+  'juin',
+  'juil.',
+  'août',
+  'sept.',
+  'oct.',
+  'nov.',
+  'déc.',
+];
+
+/// Abbreviated name of [month] (1 to 12).
+String shortMonthName(int month) => frenchShortMonthNames[month - 1];
+
 /// Name of [month] (1 to 12).
 String monthName(int month) => frenchMonthNames[month - 1];
 

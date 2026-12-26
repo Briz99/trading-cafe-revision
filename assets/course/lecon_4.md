@@ -59,6 +59,8 @@ Nos 100 t ont été achetées le 11/12 à 2 500 USD/t (mars −150), couvertes p
 
 **La trésorerie raconte une autre histoire.** Le 15/12, LDC a reçu 8 600 USD de marge de variation ((2 650 − 2 564) × 100). Entre le 15 et le 18/12, il a payé 21 500 USD. Au total, **12 900 USD sont sortis en cash**, plus la marge initiale, alors que le gain sur le stock ne sera encaissé qu’à la vente.
 
+[[visuel:resultat-tresorerie]]
+
 **Si la base bouge, le P&L bouge.** Ton brief du 21/12 montre un bord champ en baisse pendant que les futures montaient : la base locale s’affaiblit. Si la base de marché passe de −150 à −200, le stock ne vaut plus que 2 579. MTM stock : +7 900 ; futures : −12 900 ; **P&L : −5 000 USD**, soit la variation de base (−50) × 100 t. C’est le risque de base de la leçon 2, désormais visible chaque mois dans le P&L, avant même la vente.
 
 **À l’échelle d’un portefeuille.** Un livre de couvertures vendeuses de 300 lots (3 000 t, chiffre illustratif) subit une hausse de 500 USD/t : **1,5 M USD d’appels de marge** en quelques jours, financés par la trésorerie ou les lignes bancaires, alors que le stock gagne autant mais sans un dollar encaissé. Avec des fonds très vendeurs sur le robusta (−36 189 lots au 15/12), un rachat brutal est exactement ce scénario. C’est pour ça que les négociants suivent leurs besoins de marge aussi attentivement que leur P&L.
@@ -70,6 +72,8 @@ Nos 100 t ont été achetées le 11/12 à 2 500 USD/t (mars −150), couvertes p
 3. **Tout n’est pas valorisé de la même façon** : si un élément couvert est au coût et sa couverture au marché, le P&L montre la jambe futures seule. C’est l’objet de la comptabilité de couverture (leçon 5).
 4. **Le latent se retourne** : un gain de MTM ce mois-ci peut redevenir une perte le mois suivant, et le résultat définitif n’est connu qu’au dénouement.
 5. **Le change** : un achat fixé en UGX et non payé est revalorisé au cours USD/UGX du jour (leçon 6).
+
+[[visuel:realise-latent]]
 
 ### Lien avec fpa-toolkit
 

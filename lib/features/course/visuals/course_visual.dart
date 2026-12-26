@@ -3,6 +3,8 @@ import 'package:trading_cafe_revision/features/course/visuals/basis_staircase_vi
 import 'package:trading_cafe_revision/features/course/visuals/delivery_calendar_visual.dart';
 import 'package:trading_cafe_revision/features/course/visuals/forward_curve_visual.dart';
 import 'package:trading_cafe_revision/features/course/visuals/hedge_payoff_visual.dart';
+import 'package:trading_cafe_revision/features/course/visuals/oci_flow_visual.dart';
+import 'package:trading_cafe_revision/features/course/visuals/result_visuals.dart';
 
 /// Matches a lesson line such as `[[visuel:gains]]`.
 final visualMarker = RegExp(r'^\[\[visuel:([a-z-]+)\]\]$');
@@ -30,6 +32,24 @@ class CourseVisual extends StatelessWidget {
         const BasisStaircaseVisual(),
       ),
       'courbe' => ('Contango ou backwardation', const ForwardCurveVisual()),
+      'resultat-tresorerie' => (
+        'Un P&L à zéro, une trésorerie qui bouge',
+        const ProfitVersusCashVisual(),
+      ),
+      'realise-latent' => (
+        'Réalisé ou latent ?',
+        const RealisedUnrealisedVisual(),
+      ),
+      'decalage' => (
+        'Le même résultat, à un autre moment',
+        const HedgeTimingVisual(),
+      ),
+      'oci' => ('Où va le résultat de la couverture ?', const OciFlowVisual()),
+      'cascade-pl' => (
+        'De la base captée à la contribution',
+        const ProfitWaterfallVisual(),
+      ),
+      'cascade-pont' => ('Du budget au réel', const BridgeWaterfallVisual()),
       _ => (null, null),
     };
     if (title == null || body == null) return const SizedBox.shrink();

@@ -53,8 +53,8 @@ List<WaterfallBar> waterfallBars(List<WaterfallStep> steps) {
 
 /// Lesson 2: from the basis bought in Kampala to the basis sold in Hamburg.
 const basisStaircase = [
-  WaterfallStep('Base achetée (Kampala)', -150),
+  WaterfallStep('Base achetée, Kampala', -150, isTotal: true),
   WaterfallStep('Logistique et financement', 120),
   WaterfallStep('Marge du négociant', 80),
-  WaterfallStep('Base vendue (Hambourg)', 50, isTotal: true),
+  WaterfallStep('Base vendue, Hambourg', 50, isTotal: true),
 ];

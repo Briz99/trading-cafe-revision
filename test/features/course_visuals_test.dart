@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:trading_cafe_revision/features/course/markdown_view.dart';
@@ -17,13 +19,45 @@ Future<void> pumpPhone(WidgetTester tester, Widget child) async {
 }
 
 void main() {
-  for (final name in ['gains', 'calendrier', 'escalier-base', 'courbe']) {
+  const names = [
+    'gains',
+    'calendrier',
+    'escalier-base',
+    'courbe',
+    'resultat-tresorerie',
+    'realise-latent',
+    'decalage',
+    'oci',
+    'cascade-pl',
+    'cascade-pont',
+  ];
+
+  for (final name in names) {
     testWidgets('visual "$name" renders on a narrow phone', (tester) async {
       await pumpPhone(tester, CourseVisual(name: name));
       expect(tester.takeException(), isNull);
       expect(find.byType(Card), findsOneWidget);
     });
   }
+
+  test('every marker in the lessons names a known visual, each used', () {
+    final used = [
+      for (var n = 1; n <= 6; n++)
+        for (final line in File('assets/course/lecon_$n.md').readAsLinesSync())
+          if (visualMarker.firstMatch(line) case final match?) match.group(1),
+    ];
+    expect(used, unorderedEquals(names));
+  });
+
+  testWidgets('the OCI flow switches from the closing to the sale', (
+    tester,
+  ) async {
+    await pumpPhone(tester, const CourseVisual(name: 'oci'));
+    expect(find.text('+19 200'), findsOneWidget);
+    await tester.tap(find.text('Vente, mars'));
+    await tester.pumpAndSettle();
+    expect(find.text('recyclage'), findsOneWidget);
+  });
 
   testWidgets('an unknown visual shows nothing', (tester) async {
     await pumpPhone(tester, const CourseVisual(name: 'inconnu'));
