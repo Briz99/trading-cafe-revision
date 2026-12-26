@@ -34,3 +34,33 @@ flutter test
 ```
 
 À chaque merge dans `main`, GitHub Actions compile l'APK et le publie dans les Releases.
+
+## Clé de signature
+
+Chaque APK publié est signé avec la même clé, pour que chaque nouvelle version s'installe par-dessus la précédente en gardant la progression. La clé vit dans trois secrets du dépôt (Settings > Secrets and variables > Actions) :
+
+| Secret | Contenu |
+| --- | --- |
+| `ANDROID_KEYSTORE_BASE64` | Le fichier `upload-keystore.jks`, encodé en base64 |
+| `ANDROID_KEYSTORE_PASSWORD` | Son mot de passe |
+| `ANDROID_KEY_ALIAS` | L'alias de la clé (`upload`) |
+
+Créer la clé une seule fois (`keytool` est fourni avec le JDK d'Android Studio) :
+
+```bash
+keytool -genkeypair -v -keystore upload-keystore.jks -storetype PKCS12 \
+  -keyalg RSA -keysize 2048 -validity 10000 -alias upload
+```
+
+Encoder le fichier pour le secret :
+
+```bash
+# macOS / Linux
+base64 -i upload-keystore.jks | tr -d '\n'
+# Windows (PowerShell) : copie le résultat dans le presse-papiers
+[Convert]::ToBase64String([IO.File]::ReadAllBytes("upload-keystore.jks")) | Set-Clipboard
+```
+
+Garde le fichier et son mot de passe en lieu sûr (gestionnaire de mots de passe) : sans eux, une mise à jour imposera de désinstaller l'appli et de perdre la progression. Ne les committe jamais (`.jks` et `key.properties` sont ignorés par git).
+
+Sans ces secrets, les APK des PR sont signés avec une clé de test, et la publication d'une release échoue volontairement.
