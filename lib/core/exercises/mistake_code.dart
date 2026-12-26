@@ -37,6 +37,25 @@ enum MistakeCode {
     'nouvelle échéance.',
   ),
 
+  /// The whole hedging gain put in OCI instead of its effective part.
+  ociWholeGain(
+    'En couverture de flux de trésorerie, seule la partie efficace va en '
+    'OCI : le plus petit des deux montants, en valeur absolue.',
+  ),
+
+  /// A bridge effect valued on the wrong volume or margin.
+  bridgeWrongBase(
+    'Effet volume : écart de volume × marge budgétée. Effet base : écart de '
+    'base × volume réel. Mélanger les deux fait compter un effet deux '
+    'fois.',
+  ),
+
+  /// Logistics costs forgotten in the budgeted margin per tonne.
+  grossInsteadOfNet(
+    'La marge budgétée par tonne se compte après les coûts logistiques : '
+    'base captée moins coûts.',
+  ),
+
   /// The futures price level used where only the basis matters.
   flatPriceIncluded(
     "Le niveau du future ne compte pas ici : seule la base (l'écart au "

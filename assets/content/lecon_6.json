@@ -1,0 +1,86 @@
+{
+  "lesson": 6,
+  "title": "Lire un P&L de négociant",
+  "cards": [
+    {
+      "id": "l6_marge_brute",
+      "type": "flashcard",
+      "front": "La marge brute de négoce, en une phrase ?",
+      "back": "La base captée sur les ventes, moins le résultat des rolls, plus ou moins le MTM (base et prix flat) des positions ouvertes."
+    },
+    {
+      "id": "l6_contribution",
+      "type": "flashcard",
+      "front": "Qu'enlève-t-on à la marge brute pour arriver à la contribution ?",
+      "back": "La logistique et la transformation, le change, le financement et les frais généraux. Il reste souvent quelques dizaines de dollars par tonne."
+    },
+    {
+      "id": "l6_moteur",
+      "type": "flashcard",
+      "front": "Quel est le moteur du P&L d'un négociant couvert ?",
+      "back": "La base captée : base vendue moins base achetée. Quelques dollars par tonne de base suffisent à faire ou défaire un mois."
+    },
+    {
+      "id": "l6_latent",
+      "type": "flashcard",
+      "front": "Pourquoi séparer le réalisé du latent ?",
+      "back": "Le MTM est une anticipation : il peut se retourner le mois suivant. Seul le réalisé est acquis."
+    },
+    {
+      "id": "l6_flat",
+      "type": "flashcard",
+      "front": "Que signifie un gros chiffre sur la ligne MTM prix flat ?",
+      "back": "Que la position n'était pas couverte : prise de position voulue ou couverture incomplète. C'est une question à poser aux traders, même quand le chiffre est positif."
+    },
+    {
+      "id": "l6_portage",
+      "type": "flashcard",
+      "front": "Pourquoi lire les rolls et le financement ensemble ?",
+      "back": "En contango, le roll rapporte mais le stockage coûte ; en backwardation, le roll coûte mais le marché paie pour du café immédiat. Le coût de portage se lit sur les deux lignes."
+    },
+    {
+      "id": "l6_effet_volume",
+      "type": "flashcard",
+      "front": "Comment calcule-t-on l'effet volume d'un pont ?",
+      "back": "Écart de volume (réel − budget) × marge budgétée par tonne, nette des coûts logistiques."
+    },
+    {
+      "id": "l6_effet_base",
+      "type": "flashcard",
+      "front": "Comment calcule-t-on l'effet base d'un pont ?",
+      "back": "Écart de base captée (réel − budget) × volume réel. Avec l'effet volume, il explique tout l'écart de marge."
+    },
+    {
+      "id": "l6_quiz_ligne_roll",
+      "type": "quiz",
+      "question": "−8 000 USD réalisés sur des futures mars rachetés en février, stock pas encore vendu. Sur quelle ligne ?",
+      "options": ["Base captée", "Résultat des rolls", "MTM prix flat", "Change"],
+      "correctIndex": 1,
+      "explanation": "C'est la jambe rachetée d'un roll, réalisée avant la vente du stock : elle se lit avec le physique encore ouvert."
+    },
+    {
+      "id": "l6_quiz_record",
+      "type": "quiz",
+      "question": "Un mois record à +90 000 USD, dont +60 000 de MTM prix flat. Que faut-il en conclure ?",
+      "options": ["Le desk a très bien capté la base", "Le record vient surtout d'une position non couverte", "La comptabilité de couverture a joué", "Le financement a baissé"],
+      "correctIndex": 1,
+      "explanation": "Sans le prix flat, la contribution n'est que de 30 000 USD : il faut vérifier la position nette, les limites et le caractère latent du gain."
+    },
+    {
+      "id": "l6_quiz_pont",
+      "type": "quiz",
+      "question": "Budget 1 100 t à une marge de 100 USD/t ; réel 1 000 t. Effet volume ?",
+      "options": ["−10 000 USD", "+10 000 USD", "−100 000 USD", "−19 000 USD"],
+      "correctIndex": 0,
+      "explanation": "(1 000 − 1 100) × 100 = −10 000 USD : on valorise l'écart de volume à la marge budgétée."
+    },
+    {
+      "id": "l6_quiz_ifrs",
+      "type": "quiz",
+      "question": "Le résultat IFRS diffère du résultat de gestion. Quelle explication le FP&A doit-il vérifier d'abord ?",
+      "options": ["Une erreur des traders", "Les effets de comptabilité de couverture et de timing", "Le volume vendu", "Les frais généraux"],
+      "correctIndex": 1,
+      "explanation": "Le résultat de gestion neutralise les décalages de timing ; l'écart avec l'IFRS doit s'expliquer par la comptabilité de couverture (OCI, recyclages) et le timing."
+    }
+  ]
+}

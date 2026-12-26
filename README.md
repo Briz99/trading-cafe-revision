@@ -17,6 +17,8 @@ aléatoirement, avec répétition espacée et diagnostic des erreurs typiques.
 | `lib/core/srs/` | Répétition espacée (algorithme SM-2) |
 | `lib/core/content/` | Modèle et lecture des fiches et quiz |
 | `assets/content/` | Fiches et quiz, un fichier JSON par leçon |
+| `assets/course/` | Texte du cours, un fichier Markdown par leçon (exporté du doc du cours) |
+| `lib/core/course/` | Découpage du cours en sections et recherche tolérante aux accents |
 | `tool/` | `dart run tool/preview_exercises.dart [graine]` affiche un exercice de chaque type |
 
 ## Ajouter une leçon

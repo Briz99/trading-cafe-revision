@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:trading_cafe_revision/app/providers.dart';
 import 'package:trading_cafe_revision/core/settings/app_settings.dart';
+import 'package:trading_cafe_revision/features/course/course_screen.dart';
 import 'package:trading_cafe_revision/features/home/home_screen.dart';
 import 'package:trading_cafe_revision/features/progress/progress_screen.dart';
 import 'package:trading_cafe_revision/features/simulators/simulators_screen.dart';
@@ -68,7 +69,7 @@ class _ScaledTextScaler extends TextScaler {
   int get hashCode => Object.hash(_base, _factor);
 }
 
-/// Three tabs: today's session, simulators and progress.
+/// Four tabs: today's session, the course, simulators and progress.
 class AppShell extends StatefulWidget {
   const new({super.key});
 
@@ -84,7 +85,12 @@ class _AppShellState extends State<AppShell> {
     body: SafeArea(
       child: IndexedStack(
         index: _tab,
-        children: const [HomeScreen(), SimulatorsScreen(), ProgressScreen()],
+        children: const [
+          HomeScreen(),
+          CourseScreen(),
+          SimulatorsScreen(),
+          ProgressScreen(),
+        ],
       ),
     ),
     bottomNavigationBar: NavigationBar(
@@ -95,6 +101,11 @@ class _AppShellState extends State<AppShell> {
           icon: Icon(Icons.school_outlined),
           selectedIcon: Icon(Icons.school),
           label: 'Réviser',
+        ),
+        NavigationDestination(
+          icon: Icon(Icons.menu_book_outlined),
+          selectedIcon: Icon(Icons.menu_book),
+          label: 'Cours',
         ),
         NavigationDestination(
           icon: Icon(Icons.tune_outlined),

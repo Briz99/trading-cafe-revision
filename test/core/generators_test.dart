@@ -29,11 +29,11 @@ void expectHedgedTotal(String generatorId, List<String> parts, String total) {
 }
 
 void main() {
-  test('generator ids are unique and lessons are 1 to 4', () {
+  test('generator ids are unique and lessons are 1 to 6', () {
     final ids = exerciseCatalog.map((g) => g.id).toList();
     expect(ids.toSet().length, ids.length);
     for (final generator in exerciseCatalog) {
-      expect(generator.lesson, inInclusiveRange(1, 4));
+      expect(generator.lesson, inInclusiveRange(1, 6));
     }
   });
 
@@ -108,6 +108,27 @@ void main() {
       'MTM du stock',
       'MTM des futures',
     ], 'P&L total');
+  });
+
+  test('volume and basis effects explain the whole margin gap', () {
+    expectHedgedTotal('margin_bridge', [
+      'Effet volume',
+      'Effet base',
+    ], 'Écart total de marge');
+  });
+
+  test('the cash flow hedge splits the gain between OCI and P&L', () {
+    expectHedgedTotal('cash_flow_hedge_fx', [
+      'Montant en OCI',
+      'Montant au résultat (inefficacité)',
+    ], 'Résultat du contrat de change');
+  });
+
+  test('a fair value hedge offsets the futures exactly', () {
+    expectHedgedTotal('fair_value_hedge', [
+      'P&L sans comptabilité de couverture',
+      'Ajustement du stock en couverture de juste valeur',
+    ], 'P&L avec couverture de juste valeur');
   });
 
   test('daily variation margins add up to the cumulative', () {
