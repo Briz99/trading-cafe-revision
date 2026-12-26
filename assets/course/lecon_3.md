@@ -2,18 +2,6 @@
 
 Rouler une couverture, c'est la déplacer d'une échéance à la suivante : le résultat dépend de l'écart entre les deux échéances, qui s'ajoute à la base achetée.
 
-### Corrigé de la leçon 2
-
-**Exercice 1 (calcul de base).** Bases : +110 le 5/01, +130 le 12/01, donc un renforcement de 20. Physique : (2 730 − 2 790) × 60 = **−3 600 USD**. Futures (short) : (2 680 − 2 600) × 60 = **+4 800 USD**. Total : **+1 200 USD**. Vérification : un stock couvert est long sur la base, donc son résultat vaut la variation de la base × le tonnage, soit +20 × 60 = +1 200 USD. Une fois multiplié par le tonnage, le résultat est en USD, plus en USD/t.
-
-**Exercice 2 (vente en différentiel).**
-
-1. Prix de vente : 2 380 + 120 = **2 500 USD/t**.
-2. Physique : (2 500 − 2 450) × 80 = **+4 000 USD**. Futures : (2 600 − 2 380) × 80 = **+17 600 USD**. Total : **+21 600 USD**.
-3. Base achetée : 2 450 − 2 600 = **−150** (« juillet −150 »). Revendue à +120, elle rapporte 270 USD/t, soit 270 × 80 = 21 600 USD : exactement le total. Le niveau de fixation (2 380) n'a rien changé.
-
-**Exercice 3 (rapport de position).** Position flat : +300 − 120 − 150 (futures) = **+30 t, soit 3 lots, LDC est long** : il perd si le prix baisse. Les 150 t non fixées n'entrent pas dans le calcul. Base : 300 t achetées − 270 t vendues = **+30 t, long base** ; les futures n'y entrent pas. Les deux chiffres valent 30 t par coïncidence.
-
 ### Pourquoi rouler
 
 Une couverture est prise sur une échéance précise, mais le physique ne suit pas le calendrier de la bourse. Il faut rouler quand :
@@ -78,12 +66,3 @@ Le pont d'écarts de marge gagne à isoler un **effet roll** (ou effet spread) :
 - Pour un stock couvert, le roll rapporte en contango et coûte en backwardation. C'est l'inverse pour une couverture long.
 - Le spread du roll s'ajoute à la base achetée : la marge reste « base vendue − base achetée − coûts », à condition d'exprimer les deux bases sur la même échéance.
 - Le roll réalise un résultat sur la jambe rachetée : le P&L se lit toujours physique et futures ensemble.
-
-### Exercices de la leçon 3
-
-1. **Roll d'un stock.** LDC détient 40 t achetées à 2 480 USD/t, couvertes par 4 lots mai vendus à 2 600. Fin mars, il roule sur juillet : le mai cote 2 550 et le juillet 2 520. En juin, il vend le stock « juillet +80 » et le client fixe quand le juillet cote 2 450.
-   1. La courbe est-elle en contango ou en backwardation ? Le roll coûte-t-il ou rapporte-t-il, et combien ?
-   2. Calcule le prix de vente, le résultat physique, le résultat de chaque jambe de futures et le total, sans les coûts.
-   3. Retrouve le total avec la base achetée réexprimée sur juillet.
-2. **Roll d'une vente à prix fixe.** LDC a vendu 50 t à prix fixe et s'est couvert en achetant 5 lots mars. Il doit rouler sur mai, et la courbe est en contango de 25 USD/t. Quelles opérations fait-il ? Le roll lui coûte-t-il ou lui rapporte-t-il, et combien ?
-3. **Modèle de données.** Propose les colonnes minimales d'une table de positions futures qui permette de calculer l'effet roll dans le pont d'écarts de marge et de ventiler la position par échéance.

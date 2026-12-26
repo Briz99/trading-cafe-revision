@@ -2,30 +2,6 @@
 
 La comptabilité de couverture ne change pas le résultat économique d’une couverture : elle change **le moment** où le résultat de l’élément couvert et celui de la couverture apparaissent, pour qu’ils tombent dans la même période.
 
-### Corrigé de la leçon 4
-
-**Exercice 1 (MTM d’un stock couvert).**
-
-1. Valeur de marché : future + base de marché = 2 650 − 130 = **2 520 USD/t**. MTM du stock : (2 520 − 2 700) × 60 = **−10 800 USD**.
-2. MTM des futures (short) : (2 800 − 2 650) × 60 = **+9 000 USD**. P&L total : **−1 800 USD**.
-3. Variation de base × tonnage : (−130 − (−100)) × 60 = −30 × 60 = **−1 800 USD**. La base s’est affaiblie de 30 : c’est tout le P&L.
-
-**Exercice 2 (appels de marge).** Short 20 lots = 200 t : LDC paie quand le cours monte.
-
-| Jour | Cours | Variation | Marge de variation |
-| --- | --- | --- | --- |
-| 1 | 2 700 | +50 | −10 000 USD (payés) |
-| 2 | 2 760 | +60 | −12 000 USD (payés) |
-| 3 | 2 720 | −40 | +8 000 USD (reçus) |
-| 4 | 2 800 | +80 | −16 000 USD (payés) |
-
-Cumul : **−30 000 USD**. Vérification en un calcul : (2 650 − 2 800) × 200 = −30 000 USD.
-
-**Exercice 3 (contrat en différentiel).**
-
-1. LDC a vendu la base à +120, alors que le marché ne paierait plus que +90 : MTM = (120 − 90) × 100 = **+3 000 USD**, un gain.
-2. Tant que le client n’a pas fixé, le contrat ne porte que la base : le prix final sera « juillet à la fixation + 120 », et le niveau du juillet sera neutralisé par les futures rachetés à ce moment-là.
-
 ### Le problème : un décalage comptable
 
 La leçon 4 l’a montré : si l’élément couvert et sa couverture ne sont pas valorisés de la même façon, le P&L affiche une seule jambe. Reprenons les 100 t couvertes par 10 lots mars vendus à 2 650, avec le mars monté à 2 779.
@@ -116,17 +92,3 @@ Pour un data engineer, c’est une table de relations de couverture : identifian
 - Juste valeur : l’élément couvert est réévalué au résultat pour le risque couvert. Flux de trésorerie : la partie efficace du dérivé attend en OCI.
 - IFRS 9 exige une relation économique, un risque de crédit non dominant et un ratio cohérent ; le seuil de 80 à 125 % n’existe plus.
 - La documentation se fait au départ, jamais après coup.
-
-### Exercices de la leçon 5
-
-1. **Stock au coût.** Une entité tient 200 t de café au coût, couvertes par la vente de 20 lots à 2 600. En fin de mois, le future est à 2 450, la base n’a pas bougé.
-   1. Quel est le P&L du mois sans comptabilité de couverture ?
-   2. Et avec une couverture de juste valeur sur la composante prix ICE ?
-2. **Change.** LDC prévoit 800 000 EUR de ventes en avril et vend ce montant à terme à 1,0800. À la clôture, le terme avril vaut 1,0600 ; le dérivé hypothétique a varié de −15 000 USD.
-   1. Quel est le gain du contrat de change ?
-   2. Combien va en OCI, combien au résultat ?
-   3. Quel montant total en USD la couverture garantit-elle, à peu près, pour ces ventes ?
-3. **Besoin ou pas ?** Pour chaque cas, dis si la comptabilité de couverture est utile pour éviter un décalage dans le P&L, et pourquoi.
-   1. Un stock de négoce à la juste valeur, couvert par des futures.
-   2. Un contrat d’achat own use à prix fixe, couvert par des futures.
-   3. Des ventes en euros prévues, couvertes par du change à terme.

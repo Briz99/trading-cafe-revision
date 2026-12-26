@@ -2,25 +2,6 @@
 
 Un P&L de négociant café se lit de haut en bas comme une suite de questions : quelle base a-t-on capturée, combien ont coûté les rolls, qu’est-ce que le MTM a anticipé, puis combien ont pris le change, le financement et les frais. Le résultat final tient souvent en quelques dollars par tonne.
 
-### Corrigé de la leçon 5
-
-**Exercice 1 (stock au coût).**
-
-1. Sans comptabilité de couverture : futures (2 600 − 2 450) × 200 = **+30 000 USD** au résultat ; le stock au coût ne bouge pas. Le P&L affiche un gain alors que le stock a perdu autant de valeur, invisible jusqu’à la vente.
-2. Avec une couverture de juste valeur : le stock est ajusté de −150 × 200 = **−30 000 USD** pour le risque couvert. P&L : **0**.
-
-**Exercice 2 (change).**
-
-1. Gain du contrat : (1,0800 − 1,0600) × 800 000 = **+16 000 USD**.
-2. Le plus petit des deux en valeur absolue : **15 000 USD en OCI**, et **1 000 USD au résultat** (inefficacité).
-3. Environ 800 000 × 1,0800 = **864 000 USD** : le cours de 1,08 est garanti.
-
-**Exercice 3 (besoin ou pas).**
-
-1. **Non** : stock et futures sont déjà au marché et se compensent dans le P&L.
-2. **Oui** : le contrat own use n’est pas valorisé au marché, contrairement aux futures. Solution : couverture de juste valeur de l’engagement ferme, ou désignation du contrat à la juste valeur.
-3. **Oui** : des ventes futures n’existent pas encore dans les comptes. Solution : couverture de flux de trésorerie.
-
 ### Un mois de P&L, ligne par ligne
 
 Voici le mois de janvier d’un desk robusta ougandais fictif : 1 000 t vendues à des torréfacteurs européens, 800 t de stock encore ouvertes en fin de mois.
@@ -82,40 +63,9 @@ Ce que le pont raconte : le commercial a été bon (base +10 USD/t), le volume a
 - On sépare toujours réalisé et latent, base et prix flat, résultat et trésorerie.
 - Un bon pont d’écarts répond à la question des traders : qu’est-ce qui vient du commercial, du marché, du change et du financement ?
 
-### Exercices de la leçon 6
-
-1. **Classer.** Pour chaque montant, indique la ligne du P&L et la leçon concernée :
-   1. −8 000 USD réalisés sur des futures mars rachetés en février, alors que le stock n’est pas vendu.
-   2. +4 500 USD parce qu’un client a fixé un contrat « mai +150 » alors que le marché ne paierait plus que +120 sur 150 t.
-   3. −3 200 USD de réévaluation d’une dette fournisseur en UGX.
-   4. +1 800 USD d’inefficacité sur une couverture de ventes en euros.
-2. **Pont.** Même budget que dans la leçon, mais le réel affiche 1 200 t vendues et une base capturée de 185 USD/t. Calcule l’effet volume et l’effet base.
-3. **Question ouverte.** Le chef de desk t’annonce un mois record de +90 000 USD de contribution, dont +60 000 de MTM prix flat. Quelles questions poses-tu ?
-
-## Corrigé de la leçon 6 et récapitulatif
+### Récapitulatif du cours
 
 Le cours est terminé : les six leçons forment une seule chaîne, du contrat ICE jusqu’à la contribution du mois.
-
-### Corrigé de la leçon 6
-
-**Exercice 1 (classer).**
-
-1. **Rolls** (leçon 3) : c’est la jambe rachetée d’un roll, réalisée avant la vente du stock. Elle se lit avec le physique encore ouvert, jamais seule.
-2. **MTM base** (leçon 4) : la vente est fixée mais pas encore livrée ; LDC a vendu 30 USD/t au-dessus du marché, soit (150 − 120) × 150 = 4 500 USD. À la livraison, ce montant passera en base capturée.
-3. **Change** (leçon 6) : réévaluation d’une dette en UGX dans des comptes en USD.
-4. **Change** (leçon 5) : inefficacité d’une couverture de flux de trésorerie, passée directement au résultat.
-
-**Exercice 2 (pont).** Effet volume : (1 200 − 1 100) × 100 = **+10 000 USD**. Effet base : (185 − 190) × 1 200 = **−6 000 USD**. On valorise l’écart de volume à la marge budgétée, puis l’écart de base au volume réel.
-
-**Exercice 3 (question ouverte).** Sans la ligne prix flat, la contribution serait de 30 000 USD : le mois record vient d’une position non couverte. Questions à poser :
-
-- Quelle était la position flat nette, et était-elle dans les limites autorisées ?
-- S’agit-il d’une prise de position voulue ou d’une couverture incomplète ?
-- Ce gain est-il latent ? Que devient-il si le prix se retourne ?
-- Quel est le résultat hors prix flat par rapport au budget ?
-- Quel impact sur la trésorerie et les appels de marge ?
-
-### Récapitulatif du cours
 
 | Leçon | Idée centrale | Où elle apparaît dans le P&L |
 | --- | --- | --- |
@@ -128,6 +78,5 @@ Le cours est terminé : les six leçons forment une seule chaîne, du contrat IC
 
 ### Et ensuite
 
-- Les leçons 5 et 6 vont rejoindre l’appli de révision : fiches, quiz et exercices de calcul (couverture de juste valeur, change en OCI, pont budget-réel).
 - Un glossaire français-anglais viendra plus tard, pour le vocabulaire des traders à Kampala.
 - Une fois sur place : vérifier avec la comptabilité de LDC le traitement réel des stocks, des contrats physiques et des couvertures de change, puis ajuster le cours si besoin.

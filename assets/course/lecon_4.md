@@ -2,20 +2,6 @@
 
 Un négociant revalorise chaque jour son stock, ses contrats ouverts et ses futures au prix du marché : le P&L bouge même quand la couverture est parfaite, et la trésorerie bouge encore plus.
 
-### Corrigé de la leçon 3
-
-**Exercice 1 (roll d’un stock).**
-
-1. Backwardation : le mai (2 550) est plus cher que le juillet (2 520). Le roll coûte 30 × 40 = **1 200 USD**.
-2. Prix de vente : 2 450 + 80 = **2 530 USD/t**. Physique : (2 530 − 2 480) × 40 = **+2 000 USD** ; le coût du roll n’y entre pas, il est déjà dans les futures. Jambe mai : (2 600 − 2 550) × 40 = **+2 000 USD**. Jambe juillet : (2 520 − 2 450) × 40 = **+2 800 USD**. Total : **+6 800 USD**.
-3. Base achetée sur mai : 2 480 − 2 600 = −120 ; réexprimée sur juillet : −120 + 30 = **−90**. Base vendue +80, soit un gain de 170 USD/t : 170 × 40 = **6 800 USD**.
-
-Recette d’une jambe de futures : prix de vente − prix d’achat, multiplié par le tonnage, quel que soit l’ordre des opérations.
-
-**Exercice 2 (roll d’une vente à prix fixe).** LDC vend ses 5 lots mars et achète 5 lots mai. En contango, il rachète 25 USD/t plus cher : le roll **coûte 25 × 50 = 1 250 USD**. On compte en tonnes, ou en lots × 10, jamais les deux.
-
-**Exercice 3 (modèle de données).** Une ligne = une transaction, pas une position. Colonnes minimales : identifiant, date, produit, échéance, sens (achat ou vente), lots, prix, type (couverture initiale, roll, fermeture), identifiant de roll commun aux deux jambes, élément couvert (lot de stock ou contrat de vente). La position par échéance est une somme de lots signés groupée par produit et échéance. L’effet roll est, pour chaque roll, la somme de (prix de vente − prix d’achat) × tonnage sur ses deux jambes. Version Excel : le classeur futures\_trades.xlsx.
-
 ### Le principe du MTM
 
 Le **mark-to-market** (MTM) revalorise une position ouverte au prix du marché du jour : on compare le prix auquel on a traité au prix auquel on pourrait traiter aujourd’hui.
@@ -92,16 +78,3 @@ Côté données, il faut une table de prix de compensation par échéance et une
 - La marge de variation règle chaque jour en cash le MTM des futures, alors que le physique ne s’encaisse qu’à la vente.
 - Une couverture parfaite neutralise le prix flat dans le P&L, pas dans la trésorerie.
 - Le P&L d’un négociant couvert bouge surtout avec la base, les estimations et les décalages de traitement comptable.
-
-### Exercices de la leçon 4
-
-1. **MTM d’un stock couvert.** LDC détient 60 t achetées à 2 700 USD/t (mai −100), couvertes par la vente de 6 lots mai à 2 800. En fin de mois, le mai cote 2 650 et la base de marché de cette qualité est à −130.
-   1. Quelle est la valeur de marché du stock, et son MTM ?
-   2. Quel est le MTM des futures, et le P&L total ?
-   3. Retrouve le P&L total en une seule multiplication.
-2. **Appels de marge.** LDC est short 20 lots mars, vendus à 2 650. Les cours de compensation des quatre jours suivants sont 2 700, 2 760, 2 720 et 2 800.
-   1. Quelle marge de variation LDC paie-t-il ou reçoit-il chaque jour ?
-   2. Quel est le cumul au bout de quatre jours ? Vérifie-le avec un seul calcul.
-3. **Contrat en différentiel.** LDC a vendu 100 t « juillet +120 », non fixées. Aujourd’hui, une vente identique se ferait à juillet +90.
-   1. Quel est le MTM de ce contrat pour LDC ? Est-ce un gain ou une perte ?
-   2. Pourquoi le niveau du juillet n’entre-t-il pas dans ce calcul ?

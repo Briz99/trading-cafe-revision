@@ -1,24 +1,10 @@
 // Renders every course visual to build/visuals/*.png with real fonts, to
 // check them by eye: very_good test tool/render/render_visuals_test.dart
-import 'dart:io';
-import 'dart:ui' as ui;
-
-import 'package:flutter/rendering.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:trading_cafe_revision/features/course/visuals/course_visual.dart';
 
-Future<void> loadFont(String family, List<String> files) async {
-  final root = Platform.environment['FLUTTER_ROOT']!;
-  final loader = FontLoader(family);
-  for (final file in files) {
-    final bytes = File('$root/bin/cache/artifacts/material_fonts/$file')
-        .readAsBytesSync();
-    loader.addFont(Future.syncValue(ByteData.sublistView(bytes)));
-  }
-  await loader.load();
-}
+import 'render_fonts.dart';
 
 /// Visual name, output name, and labels to tap first.
 const shots = <(String, String, List<String>)>[
@@ -37,14 +23,7 @@ const shots = <(String, String, List<String>)>[
 ];
 
 void main() {
-  setUpAll(() async {
-    await loadFont('Roboto', [
-      'Roboto-Regular.ttf',
-      'Roboto-Medium.ttf',
-      'Roboto-Bold.ttf',
-    ]);
-    await loadFont('MaterialIcons', ['MaterialIcons-Regular.otf']);
-  });
+  setUpAll(loadRealFonts);
 
   for (final dark in [false, true]) {
     for (final (name, output, taps) in shots) {
@@ -57,10 +36,7 @@ void main() {
         await tester.pumpWidget(
           MaterialApp(
             debugShowCheckedModeBanner: false,
-            theme: ThemeData(
-              colorSchemeSeed: const Color(0xFF6F4E37),
-              brightness: dark ? Brightness.dark : Brightness.light,
-            ),
+            theme: appTheme(dark: dark),
             home: Scaffold(
               body: SingleChildScrollView(
                 child: RepaintBoundary(
@@ -78,15 +54,7 @@ void main() {
           await tester.tap(find.text(label));
         }
         await tester.pumpAndSettle();
-        await tester.runAsync(() async {
-          final boundary =
-              key.currentContext!.findRenderObject()! as RenderRepaintBoundary;
-          final image = await boundary.toImage(pixelRatio: 2);
-          final data = await image.toByteData(format: ui.ImageByteFormat.png);
-          File('build/visuals/$output${dark ? '-dark' : ''}.png')
-            ..createSync(recursive: true)
-            ..writeAsBytesSync(data!.buffer.asUint8List());
-        });
+        await savePicture(tester, key, '$output${dark ? '-dark' : ''}');
       });
     }
   }

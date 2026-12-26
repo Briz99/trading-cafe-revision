@@ -25,6 +25,13 @@ jobs:
         run: dart analyze --fatal-infos
       - name: Test
         run: flutter test --test-randomize-ordering-seed random
+      # Les écrans dessinés avec de vraies polices, à regarder avant de fusionner.
+      - name: Draw the screens
+        run: flutter test tool/render
+      - uses: actions/upload-artifact@v4
+        with:
+          name: captures
+          path: build/visuals/
 
   apk:
     needs: check
@@ -64,7 +71,7 @@ jobs:
           keyPassword=$KEYSTORE_PASSWORD
           EOF
       - name: Build APK
-        run: flutter build apk --release --build-number=${{ github.run_number }}
+        run: flutter build apk --release --build-number=${{ github.run_number }} --dart-define=BUILD_NUMBER=${{ github.run_number }}
       - name: Publish release
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         uses: softprops/action-gh-release@v2
