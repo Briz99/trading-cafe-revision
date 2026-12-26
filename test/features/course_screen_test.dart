@@ -69,6 +69,16 @@ void main() {
     expect(find.text('Exercices de la leçon 3'), findsOneWidget);
   });
 
+  testWidgets('P&L reads as written and numbers are not cut', (tester) async {
+    await pumpPhone(tester, ExercisesScreen(lesson: lessons[3]));
+    expect(find.textContaining('&amp;', findRichText: true), findsNothing);
+    expect(find.textContaining('P&L', findRichText: true), findsWidgets);
+    expect(
+      find.textContaining('vendus à 2\u202F650', findRichText: true),
+      findsOneWidget,
+    );
+  });
+
   testWidgets('typing in the search box lists matching passages', (
     tester,
   ) async {
