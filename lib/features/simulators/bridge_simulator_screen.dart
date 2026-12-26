@@ -1,6 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:trading_cafe_revision/core/simulators/bridge_simulation.dart';
+import 'package:trading_cafe_revision/core/visuals/result_stories.dart';
+import 'package:trading_cafe_revision/features/shared/bar_rows.dart';
 import 'package:trading_cafe_revision/features/simulators/simulator_providers.dart';
 import 'package:trading_cafe_revision/features/simulators/widgets/simulator_parts.dart';
 
@@ -10,18 +12,12 @@ bridgeInputProvider =
       () => SimulatorInputNotifier(DeskMonth.lessonActual),
     );
 
-final Provider<List<BridgeEffect>> bridgeEffectsProvider =
-    Provider.autoDispose<List<BridgeEffect>>(
-      (ref) => marginBridge(DeskMonth.budget, ref.watch(bridgeInputProvider)),
-    );
-
 class BridgeSimulatorScreen extends ConsumerWidget {
   const new({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final actual = ref.watch(bridgeInputProvider);
-    final effects = ref.watch(bridgeEffectsProvider);
     final notifier = ref.read(bridgeInputProvider.notifier);
     void edit(DeskMonth Function(DeskMonth) change) => notifier.update(change);
     return Scaffold(
@@ -50,7 +46,7 @@ class BridgeSimulatorScreen extends ConsumerWidget {
                 emphasized: true,
               ),
               const Divider(height: 24),
-              _BridgeBars(effects: effects),
+              BarRows.waterfall(bridgeWaterfall(DeskMonth.budget, actual)),
             ],
           ),
           const SizedBox(height: 16),
@@ -112,55 +108,6 @@ class BridgeSimulatorScreen extends ConsumerWidget {
           ),
         ],
       ),
-    );
-  }
-}
-
-/// One signed horizontal bar per effect, scaled to the largest.
-class _BridgeBars extends StatelessWidget {
-  const new({required this.effects});
-
-  final List<BridgeEffect> effects;
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = Theme.of(context).colorScheme;
-    final largest = effects.fold(1, (max, e) {
-      final size = e.value.abs();
-      return size > max ? size : max;
-    });
-    return Column(
-      children: [
-        for (final effect in effects)
-          Padding(
-            padding: const EdgeInsetsDirectional.symmetric(vertical: 4),
-            child: Row(
-              children: [
-                SizedBox(width: 110, child: Text(effect.label)),
-                Expanded(
-                  child: Align(
-                    alignment: AlignmentDirectional.centerStart,
-                    child: FractionallySizedBox(
-                      widthFactor: (effect.value.abs() / largest).clamp(
-                        0.02,
-                        1,
-                      ),
-                      child: Container(
-                        height: 14,
-                        color: effect.value < 0 ? colors.error : colors.primary,
-                      ),
-                    ),
-                  ),
-                ),
-                const SizedBox(width: 8),
-                SizedBox(
-                  width: 96,
-                  child: Text(usd(effect.value), textAlign: TextAlign.end),
-                ),
-              ],
-            ),
-          ),
-      ],
     );
   }
 }

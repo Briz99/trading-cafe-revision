@@ -38,6 +38,8 @@ Voici le mois de janvier d’un desk robusta ougandais fictif : 1 000 t vendues 
 | Frais généraux | −30 000 |  | Équipe, bureaux, systèmes |
 | **Contribution** | **+23 500** |  | Soit 23,5 USD/t vendue |
 
+[[visuel:cascade-pl]]
+
 Quatre lectures à faire systématiquement :
 
 1. **La base capturée est le moteur** : 200 USD/t bruts, dont il ne reste que 23,5 après tous les coûts. Une base affaiblie de 25 USD/t suffit à effacer le mois.
@@ -59,6 +61,8 @@ Le budget prévoyait 1 100 t vendues avec une base capturée de 190 USD/t, des r
 | Change | −6 500 − 0 | −6 500 |
 | Financement | −25 000 − (−22 000) | −3 000 |
 | **Écart total** |  | **−29 500** |
+
+[[visuel:cascade-pont]]
 
 Ce que le pont raconte : le commercial a été bon (base +10 USD/t), le volume a manqué, et l’essentiel de l’écart vient du marché sur le stock ouvert (base affaiblie, backwardation). C’est exactement la décomposition que fpa-toolkit doit produire : un effet volume, un effet base par origine et qualité, un effet roll, un effet MTM séparant base et prix flat, un effet change et un effet financement.
 

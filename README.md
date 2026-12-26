@@ -19,7 +19,7 @@ aléatoirement, avec répétition espacée et diagnostic des erreurs typiques.
 | `assets/content/` | Fiches et quiz, un fichier JSON par leçon |
 | `assets/course/` | Texte du cours, un fichier Markdown par leçon (exporté du doc du cours) |
 | `lib/core/course/` | Découpage du cours en sections et recherche tolérante aux accents |
-| `tool/` | `dart run tool/preview_exercises.dart [graine]` affiche un exercice de chaque type |
+| `tool/` | `dart run tool/preview_exercises.dart [graine]` affiche un exercice de chaque type ; `flutter test tool/render/render_visuals_test.dart` dessine les visuels du cours dans `build/visuals/` |
 
 ## Ajouter une leçon
 

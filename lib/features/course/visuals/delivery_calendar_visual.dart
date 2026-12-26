@@ -72,22 +72,6 @@ class _DeliveryCalendarVisualState extends State<DeliveryCalendarVisual> {
   }
 }
 
-/// Usual French abbreviations: juin and juillet stay distinct.
-const _shortNames = [
-  'janv.',
-  'févr.',
-  'mars',
-  'avr.',
-  'mai',
-  'juin',
-  'juil.',
-  'août',
-  'sept.',
-  'oct.',
-  'nov.',
-  'déc.',
-];
-
 class _MonthCell extends StatelessWidget {
   const new({
     required this.month,
@@ -142,11 +126,11 @@ class _MonthCell extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               children: [
                 Text(
-                  _shortNames[month - 1],
+                  shortMonthName(month),
                   style: TextStyle(color: ink, fontWeight: FontWeight.bold),
                 ),
-                if (role.isNotEmpty)
-                  Text(role, style: TextStyle(color: ink, fontSize: 10)),
+                // Kept even when empty, so all cells have the same height.
+                Text(role, style: TextStyle(color: ink, fontSize: 10)),
               ],
             ),
           ),
