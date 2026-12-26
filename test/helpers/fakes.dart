@@ -5,6 +5,7 @@ import 'package:trading_cafe_revision/core/content/study_card.dart';
 import 'package:trading_cafe_revision/core/course/course_index.dart';
 import 'package:trading_cafe_revision/core/exercises/generators/futures_result_generator.dart';
 import 'package:trading_cafe_revision/core/session/study_item.dart';
+import 'package:trading_cafe_revision/data/document_store.dart';
 import 'package:trading_cafe_revision/data/progress_store.dart';
 import 'package:trading_cafe_revision/data/reminder_service.dart';
 import 'package:trading_cafe_revision/data/settings_store.dart';
@@ -75,12 +76,16 @@ List<Override> testOverrides({
   FakeReminderService? reminder,
   List<StudyItem> items = sampleItems,
   List<CourseLesson> course = const [],
+  InMemoryDocumentStore? converterStore,
 }) => [
   progressStoreProvider.overrideWithValue(
     progressStore ?? InMemoryProgressStore(),
   ),
   settingsStoreProvider.overrideWithValue(
     settingsStore ?? InMemorySettingsStore(),
+  ),
+  converterStoreProvider.overrideWithValue(
+    converterStore ?? InMemoryDocumentStore(),
   ),
   reminderServiceProvider.overrideWithValue(reminder ?? FakeReminderService()),
   clockProvider.overrideWithValue(FixedClock(now ?? DateTime(2027, 1, 1, 9))),

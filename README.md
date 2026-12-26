@@ -17,7 +17,8 @@ aléatoirement, avec répétition espacée et diagnostic des erreurs typiques.
 | `lib/core/srs/` | Répétition espacée (algorithme SM-2) |
 | `lib/core/content/` | Modèle et lecture des fiches et quiz |
 | `assets/content/` | Fiches et quiz, un fichier JSON par leçon |
-| `assets/course/` | Texte du cours, un fichier Markdown par leçon (exporté du doc du cours) |
+| `assets/course/` | Texte du cours (`lecon_N.md`) et exercices avec correction (`exercices_N.md`), exportés du doc du cours |
+| `lib/core/market/` | Conversions de prix du café (UGX/kg, USD/t, cts/lb, kiboko et FAQ) |
 | `lib/core/course/` | Découpage du cours en sections et recherche tolérante aux accents |
 | `tool/` | `dart run tool/preview_exercises.dart [graine]` affiche un exercice de chaque type ; `flutter test tool/render/render_visuals_test.dart` dessine les visuels du cours dans `build/visuals/` |
 
@@ -35,7 +36,9 @@ dart analyze --fatal-infos
 flutter test
 ```
 
-À chaque merge dans `main`, GitHub Actions compile l'APK et le publie dans les Releases.
+À chaque merge dans `main`, GitHub Actions compile l'APK et le publie dans les Releases. Ce lien donne toujours la dernière version, à ouvrir depuis le téléphone : <https://github.com/Briz99/trading-cafe-revision/releases/latest/download/app-release.apk>. Le numéro du build installé est affiché en bas des Réglages.
+
+Chaque PR garde aussi des captures des écrans : onglet Actions, dernier passage, artefact `captures`.
 
 ## Clé de signature
 

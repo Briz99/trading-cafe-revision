@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:trading_cafe_revision/core/course/course_index.dart';
 import 'package:trading_cafe_revision/features/course/course_screen.dart';
+import 'package:trading_cafe_revision/features/course/exercises_screen.dart';
 import 'package:trading_cafe_revision/features/simulators/bridge_simulator_screen.dart';
 
 import '../helpers/fakes.dart';
@@ -15,6 +16,7 @@ void main() {
       CourseLesson.parse(
         n,
         File('assets/course/lecon_$n.md').readAsStringSync(),
+        exercises: File('assets/course/exercices_$n.md').readAsStringSync(),
       ),
   ];
 
@@ -40,6 +42,42 @@ void main() {
       expect(find.byType(Table), findsWidgets);
     });
   }
+
+  for (final lesson in lessons) {
+    testWidgets('exercises of lesson ${lesson.number}: corrections stay '
+        'hidden until asked for', (tester) async {
+      await pumpPhone(tester, ExercisesScreen(lesson: lesson));
+      expect(find.text('Correction'), findsNothing);
+      for (var i = 0; i < 3; i++) {
+        final button = find.text('Voir la correction').first;
+        await tester.ensureVisible(button);
+        await tester.pumpAndSettle();
+        await tester.tap(button);
+        await tester.pumpAndSettle();
+      }
+      expect(tester.takeException(), isNull);
+      expect(find.text('Correction'), findsNWidgets(3));
+    });
+  }
+
+  testWidgets('the exercises tab opens a lesson’s exercises', (tester) async {
+    await pumpPhone(tester, const CourseScreen());
+    await tester.tap(find.text('Exercices'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('rolls de futures'));
+    await tester.pumpAndSettle();
+    expect(find.text('Exercices de la leçon 3'), findsOneWidget);
+  });
+
+  testWidgets('P&L reads as written and numbers are not cut', (tester) async {
+    await pumpPhone(tester, ExercisesScreen(lesson: lessons[3]));
+    expect(find.textContaining('&amp;', findRichText: true), findsNothing);
+    expect(find.textContaining('P&L', findRichText: true), findsWidgets);
+    expect(
+      find.textContaining('vendus à 2\u202F650', findRichText: true),
+      findsOneWidget,
+    );
+  });
 
   testWidgets('typing in the search box lists matching passages', (
     tester,

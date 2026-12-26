@@ -2,20 +2,6 @@
 
 Couvert, un négociant ne gagne plus sur le niveau du marché mais sur la base : la base vendue moins la base achetée, moins les coûts.
 
-### Corrigé de la leçon 1
-
-**Exercice 1 (arabica).** L'écart est de 8 c/lb, soit 0,08 USD/lb. Sur un lot de 37 500 lb, cela fait 3 000 USD : **perte de 6 000 USD** sur deux lots (achat à 270, revente à 262). Le tonnage est de 75 000 lb, soit 34 t : **3,4 lots** de robusta, donc 3 lots (ou 4) en pratique, car on ne trade que des lots entiers.
-
-**Exercice 2 (achat en UGX).**
-
-1. 10 500 × 1 000 / 4 300 = **2 441,86 USD/t**. Total : 200 × 2 441,86 = **488 372 USD** (2,1 milliards d'UGX).
-2. 200 t / 10 t = **20 lots**. Il n'existe pas d'échéance avril en robusta, et mars entre en livraison fin février : on vend **mai**.
-3. On est short futures : quand le prix baisse de 180, on **gagne 36 000 USD**. Le stock physique perd à peu près autant.
-
-**Exercice 3 (vente à prix fixe).** Short physique ; on **achète 5 lots**. Il n'y a pas d'échéance juin, et mai entre en livraison fin avril : on prend **juillet**. Sans couverture, une hausse de 400 USD/t renchérit l'achat de **20 000 USD** alors que le prix de vente est figé : c'est une **perte réelle** sur la marge, pas un manque à gagner.
-
-Les trois réflexes : un lot fait 10 t ; on ne se couvre que sur des échéances qui existent ; un short gagne quand le prix baisse.
-
 ### La base
 
 **Base = prix physique − prix du future de référence.** Dans la leçon 1, le café acheté à Kampala 2 500 USD/t quand le mars cotait 2 650 avait une base de **−150** (« mars −150 »). Revendu à Hambourg « mars +50 », il avait une base de **+50**.
@@ -91,16 +77,3 @@ Pour fpa-toolkit, l'effet prix unique se remplace par trois effets : un **effet 
 - Un contrat à prix fixe est exposé au prix flat ; un contrat en différentiel n'est exposé qu'à la base, jusqu'à la fixation.
 - À la fixation, le négociant rachète ses futures, souvent par EFP.
 - La couverture supprime le risque de prix flat, pas le risque de base.
-
-### Exercices de la leçon 2
-
-1. **Calcul de base.** Le 5/01, un lot de screen 15 FOB Mombasa vaut 2 790 USD/t et le mai cote 2 680. Le 12/01, le physique vaut 2 730 et le mai 2 600.
-   1. Quelle est la base à chaque date, et comment a-t-elle évolué ?
-   2. LDC détient 60 t de ce café, couvertes par 6 lots mai vendus à 2 680. Quel est son résultat physique, futures et total sur la semaine ?
-2. **Vente en différentiel.** LDC détient 80 t achetées à 2 450, couvertes par 8 lots juillet vendus à 2 600. Il les vend « juillet +120, buyer's call », et le client fixe à 2 380.
-   1. Quel est le prix de vente ?
-   2. Quels sont le résultat physique, le résultat futures et le total, sans les coûts ?
-   3. Quelle base LDC avait-il achetée, et comment la retrouve-t-on dans le total ?
-3. **Rapport de position.** Le portefeuille contient 300 t de stock acheté à prix fixe, 120 t vendues à prix fixe, 150 t vendues en différentiel non fixé et 15 lots de futures vendus.
-   1. Quelle est la position prix flat nette, en tonnes et en lots ? LDC est-il long ou short ?
-   2. Quelle est l'exposition à la base, en tonnes ?

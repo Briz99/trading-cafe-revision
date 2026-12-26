@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:trading_cafe_revision/features/converter/converter_screen.dart';
 import 'package:trading_cafe_revision/features/simulators/bridge_simulator_screen.dart';
 import 'package:trading_cafe_revision/features/simulators/hedge_simulator_screen.dart';
 import 'package:trading_cafe_revision/features/simulators/margin_simulator_screen.dart';
@@ -11,7 +12,16 @@ class SimulatorsScreen extends StatelessWidget {
   Widget build(BuildContext context) => ListView(
     padding: const EdgeInsetsDirectional.all(24),
     children: [
-      Text('Simulateurs', style: Theme.of(context).textTheme.headlineMedium),
+      Text('Outils', style: Theme.of(context).textTheme.headlineMedium),
+      const SizedBox(height: 16),
+      const _SimulatorCard(
+        title: 'Convertisseur café',
+        subtitle: 'UGX/kg, USD/t, cts/lb · kiboko et FAQ',
+        icon: Icons.currency_exchange,
+        screen: ConverterScreen(),
+      ),
+      const SizedBox(height: 24),
+      Text('Simulateurs', style: Theme.of(context).textTheme.titleLarge),
       const SizedBox(height: 8),
       const Text('Bouge les curseurs et regarde ce qui change vraiment.'),
       const SizedBox(height: 16),

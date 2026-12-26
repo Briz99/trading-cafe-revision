@@ -69,7 +69,7 @@ class _ScaledTextScaler extends TextScaler {
   int get hashCode => Object.hash(_base, _factor);
 }
 
-/// Four tabs: today's session, the course, simulators and progress.
+/// Four tabs: today's session, the course, tools and progress.
 class AppShell extends StatefulWidget {
   const new({super.key});
 
@@ -110,7 +110,7 @@ class _AppShellState extends State<AppShell> {
         NavigationDestination(
           icon: Icon(Icons.tune_outlined),
           selectedIcon: Icon(Icons.tune),
-          label: 'Simuler',
+          label: 'Outils',
         ),
         NavigationDestination(
           icon: Icon(Icons.insights_outlined),

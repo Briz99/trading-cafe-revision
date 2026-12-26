@@ -2,10 +2,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:trading_cafe_revision/app/providers.dart';
 import 'package:trading_cafe_revision/core/course/course_index.dart';
+import 'package:trading_cafe_revision/features/course/exercises_screen.dart';
 import 'package:trading_cafe_revision/features/course/markdown_view.dart';
 import 'package:trading_cafe_revision/features/shared/async_views.dart';
 
-/// The course to read: lesson list, or search results while typing.
+enum _CoursePart { lessons, exercises }
+
+/// The course to read: lessons, or their exercises, or search results while
+/// typing.
 class CourseScreen extends ConsumerStatefulWidget {
   const new({super.key});
 
@@ -16,6 +20,7 @@ class CourseScreen extends ConsumerStatefulWidget {
 class _CourseScreenState extends ConsumerState<CourseScreen> {
   final _search = TextEditingController();
   String _query = '';
+  _CoursePart _part = _CoursePart.lessons;
 
   @override
   void dispose() {
@@ -50,9 +55,25 @@ class _CourseScreenState extends ConsumerState<CourseScreen> {
           ),
         ),
         const SizedBox(height: 16),
-        if (_query.trim().isEmpty)
-          for (final lesson in value) _LessonTile(lesson: lesson)
-        else
+        if (_query.trim().isEmpty) ...[
+          SegmentedButton<_CoursePart>(
+            segments: const [
+              ButtonSegment(value: _CoursePart.lessons, label: Text('Leçons')),
+              ButtonSegment(
+                value: _CoursePart.exercises,
+                label: Text('Exercices'),
+              ),
+            ],
+            selected: {_part},
+            onSelectionChanged: (part) => setState(() => _part = part.first),
+          ),
+          const SizedBox(height: 12),
+          for (final lesson in value)
+            switch (_part) {
+              _CoursePart.lessons => _LessonTile(lesson: lesson),
+              _CoursePart.exercises => _ExercisesTile(lesson: lesson),
+            },
+        ] else
           _SearchResults(lessons: value, hits: searchCourse(value, _query)),
       ],
     ),
@@ -70,9 +91,26 @@ class _LessonTile extends StatelessWidget {
   Widget build(BuildContext context) => Card(
     child: ListTile(
       leading: CircleAvatar(child: Text('${lesson.number}')),
-      title: Text(lesson.title.replaceFirst(RegExp(r'^Leçon \d+ : '), '')),
+      title: Text(lesson.topic),
       trailing: const Icon(Icons.chevron_right),
       onTap: () => openLesson(context, lesson),
+    ),
+  );
+}
+
+class _ExercisesTile extends StatelessWidget {
+  const new({required this.lesson});
+
+  final CourseLesson lesson;
+
+  @override
+  Widget build(BuildContext context) => Card(
+    child: ListTile(
+      leading: CircleAvatar(child: Text('${lesson.number}')),
+      title: Text(lesson.topic),
+      subtitle: Text(lesson.exercises.map((e) => e.title).join(' · ')),
+      trailing: const Icon(Icons.chevron_right),
+      onTap: () => openExercises(context, lesson),
     ),
   );
 }
@@ -82,6 +120,15 @@ class _SearchResults extends StatelessWidget {
 
   final List<CourseLesson> lessons;
   final List<SearchHit> hits;
+
+  void _openHit(BuildContext context, SearchHit hit) {
+    final lesson = lessons.firstWhere((l) => l.number == hit.section.lesson);
+    if (hit.section.isExercise) {
+      openExercises(context, lesson);
+    } else {
+      openLesson(context, lesson);
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -100,13 +147,12 @@ class _SearchResults extends StatelessWidget {
           Card(
             child: ListTile(
               title: Text(
-                'Leçon ${hit.section.lesson} · ${hit.section.heading}',
+                hit.section.isExercise
+                    ? hit.section.heading
+                    : 'Leçon ${hit.section.lesson} · ${hit.section.heading}',
               ),
               subtitle: Text(hit.snippet),
-              onTap: () => openLesson(
-                context,
-                lessons.firstWhere((l) => l.number == hit.section.lesson),
-              ),
+              onTap: () => _openHit(context, hit),
             ),
           ),
       ],
@@ -129,7 +175,20 @@ class LessonScreen extends StatelessWidget {
     body: SafeArea(
       child: SingleChildScrollView(
         padding: const EdgeInsetsDirectional.all(20),
-        child: MarkdownView(markdown: lesson.markdown),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            MarkdownView(markdown: lesson.markdown),
+            if (lesson.exercises.isNotEmpty) ...[
+              const SizedBox(height: 12),
+              FilledButton.icon(
+                onPressed: () => openExercises(context, lesson),
+                icon: const Icon(Icons.edit_note),
+                label: Text('Exercices de la leçon ${lesson.number}'),
+              ),
+            ],
+          ],
+        ),
       ),
     ),
   );

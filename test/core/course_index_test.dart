@@ -6,7 +6,11 @@ import 'package:trading_cafe_revision/core/simulators/bridge_simulation.dart';
 
 List<CourseLesson> loadLessons() => [
   for (var n = 1; n <= 6; n++)
-    CourseLesson.parse(n, File('assets/course/lecon_$n.md').readAsStringSync()),
+    CourseLesson.parse(
+      n,
+      File('assets/course/lecon_$n.md').readAsStringSync(),
+      exercises: File('assets/course/exercices_$n.md').readAsStringSync(),
+    ),
 ];
 
 void main() {
@@ -17,6 +21,30 @@ void main() {
       expect(lesson.title, startsWith('Leçon ${lesson.number}'));
       expect(lesson.sections.length, greaterThan(3));
     }
+  });
+
+  test('every lesson has three exercises, each with its correction', () {
+    for (final lesson in lessons) {
+      expect(lesson.exercises, hasLength(3));
+      for (final exercise in lesson.exercises) {
+        expect(exercise.title, isNotEmpty);
+        expect(exercise.statement, isNotEmpty);
+        expect(exercise.solution, isNotEmpty);
+      }
+    }
+  });
+
+  test('lessons no longer hold exercises or corrections', () {
+    for (final lesson in lessons) {
+      expect(lesson.markdown, isNot(contains('### Exercices')));
+      expect(lesson.markdown, isNot(contains('### Corrigé')));
+    }
+  });
+
+  test('search finds exercises and marks them', () {
+    final hits = searchCourse(lessons, 'arabica 262');
+    expect(hits.single.section.isExercise, isTrue);
+    expect(hits.single.section.heading, 'Exercice 1.1 : Arabica');
   });
 
   test('search ignores accents and case', () {

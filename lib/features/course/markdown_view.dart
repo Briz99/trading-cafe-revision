@@ -11,8 +11,11 @@ class MarkdownView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final nodes = md.Document(extensionSet: md.ExtensionSet.gitHubFlavored)
-        .parse(markdown);
+    // The text goes to Flutter, not to a web page: "P&L" must stay as is.
+    final nodes = md.Document(
+      extensionSet: md.ExtensionSet.gitHubFlavored,
+      encodeHtml: false,
+    ).parse(_keepNumbersWhole(markdown));
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -22,6 +25,11 @@ class MarkdownView extends StatelessWidget {
     );
   }
 }
+
+/// Thousands separators become non-breaking, so that "2 650" is never cut at
+/// the end of a line.
+String _keepNumbersWhole(String markdown) =>
+    markdown.replaceAll(RegExp(r'(?<=\d) (?=\d{3}(?!\d))'), '\u202F');
 
 class _Block extends StatelessWidget {
   const new({required this.element});

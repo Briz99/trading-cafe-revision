@@ -11,6 +11,7 @@ import 'package:trading_cafe_revision/core/srs/review_schedule.dart';
 import 'package:trading_cafe_revision/data/backup_files.dart';
 import 'package:trading_cafe_revision/data/content_loader.dart';
 import 'package:trading_cafe_revision/data/course_loader.dart';
+import 'package:trading_cafe_revision/data/document_store.dart';
 import 'package:trading_cafe_revision/data/progress_store.dart';
 import 'package:trading_cafe_revision/data/reminder_service.dart';
 import 'package:trading_cafe_revision/data/settings_store.dart';
@@ -30,6 +31,11 @@ final settingsStoreProvider = Provider<SettingsStore>(
 /// Overridden in `main()` with local notifications, and in tests.
 final reminderServiceProvider = Provider<ReminderService>(
   (ref) => throw UnimplementedError('reminderServiceProvider non injecté'),
+);
+
+/// The converter's numbers. Overridden in `main()` and in tests.
+final converterStoreProvider = Provider<DocumentStore>(
+  (ref) => throw UnimplementedError('converterStoreProvider non injecté'),
 );
 
 final backupFilesProvider = Provider<BackupFiles>(

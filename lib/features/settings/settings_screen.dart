@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:trading_cafe_revision/app/build_info.dart';
 import 'package:trading_cafe_revision/app/providers.dart';
 import 'package:trading_cafe_revision/core/settings/app_settings.dart';
 import 'package:trading_cafe_revision/features/settings/backup_section.dart';
@@ -76,6 +77,8 @@ class _SettingsView extends ConsumerWidget {
         _CountdownTile(settings: settings, edit: edit),
         const Divider(height: 32),
         const BackupSection(),
+        const Divider(height: 32),
+        Text('Version : $appBuildLabel', style: text.bodySmall),
       ],
     );
   }

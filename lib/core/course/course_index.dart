@@ -1,4 +1,5 @@
 import 'package:meta/meta.dart';
+import 'package:trading_cafe_revision/core/course/course_exercises.dart';
 
 /// One lesson of the course, read from `assets/course/lecon_N.md`.
 @immutable
@@ -8,11 +9,12 @@ class CourseLesson {
     required this.title,
     required this.markdown,
     required this.sections,
+    this.exercises = const [],
   });
 
   /// Builds a lesson from its file. The first `# ` line is the title; each
   /// `### ` heading starts a searchable section. Total.
-  factory parse(int number, String markdown) {
+  factory parse(int number, String markdown, {String exercises = ''}) {
     final lines = markdown.split('\n');
     final titleLine = lines.firstWhere(
       (line) => line.startsWith('# '),
@@ -40,11 +42,23 @@ class CourseLesson {
       }
     }
     close();
+    final parsedExercises = parseExercises(number, exercises);
+    for (final exercise in parsedExercises) {
+      sections.add(
+        CourseSection(
+          lesson: number,
+          heading: exercise.heading,
+          text: plainText('${exercise.statement}\n${exercise.solution}'),
+          isExercise: true,
+        ),
+      );
+    }
     return CourseLesson(
       number: number,
       title: titleLine.substring(2).trim(),
       markdown: markdown,
       sections: sections,
+      exercises: parsedExercises,
     );
   }
 
@@ -52,17 +66,29 @@ class CourseLesson {
   final String title;
   final String markdown;
   final List<CourseSection> sections;
+  final List<CourseExercise> exercises;
+
+  /// The title without its "Leçon N : " prefix.
+  String get topic => title.replaceFirst(RegExp(r'^Leçon \d+ : '), '');
 }
 
 @immutable
 class CourseSection {
-  const new({required this.lesson, required this.heading, required this.text});
+  const new({
+    required this.lesson,
+    required this.heading,
+    required this.text,
+    this.isExercise = false,
+  });
 
   final int lesson;
   final String heading;
 
   /// Section body without Markdown markers, for search and snippets.
   final String text;
+
+  /// True for an exercise and its correction, false for a lesson passage.
+  final bool isExercise;
 }
 
 @immutable
