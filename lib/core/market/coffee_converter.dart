@@ -53,23 +53,24 @@ class ConverterInput {
       return defaults;
     }
     if (decoded is! Map<String, Object?>) return defaults;
+    final fields = decoded;
     double? number(String key, double? fallback) {
-      if (!decoded.containsKey(key)) return fallback;
-      return switch (decoded[key]) {
+      if (!fields.containsKey(key)) return fallback;
+      return switch (fields[key]) {
         final num value => value.toDouble(),
         null => null,
         _ => fallback,
       };
     }
 
-    String day(String key, String fallback) => switch (decoded[key]) {
+    String day(String key, String fallback) => switch (fields[key]) {
       final String value => value,
       _ => fallback,
     };
     return ConverterInput(
       amount: number('amount', defaults.amount),
-      unit: PriceUnit.values.asNameMap()[decoded['unit']] ?? defaults.unit,
-      stage: CoffeeStage.values.asNameMap()[decoded['stage']] ?? defaults.stage,
+      unit: PriceUnit.values.asNameMap()[fields['unit']] ?? defaults.unit,
+      stage: CoffeeStage.values.asNameMap()[fields['stage']] ?? defaults.stage,
       ugxPerUsd: number('ugxPerUsd', defaults.ugxPerUsd),
       ugxPerUsdDay: day('ugxPerUsdDay', defaults.ugxPerUsdDay),
       futureUsdPerTonne: number('future', defaults.futureUsdPerTonne),
