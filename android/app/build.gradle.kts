@@ -6,7 +6,9 @@ plugins {
 
 android {
     namespace = "com.briz99.trading_cafe_revision"
-    compileSdk = flutter.compileSdkVersion
+    // flutter_local_notifications needs API 37 at compile time; this does
+    // not change which phones can install the app (minSdk) or targetSdk.
+    compileSdk = 37
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
