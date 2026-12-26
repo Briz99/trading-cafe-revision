@@ -92,8 +92,9 @@ class _DashboardView extends ConsumerWidget {
             ),
           if (board != null) ...[
             Text(
-              'Données du ${formatMarketDay(board.builtOn)}, mises à jour '
-              'chaque semaine. Tire vers le bas pour actualiser.',
+              'Fichier préparé le ${formatMarketDay(board.builtOn)}. La date de '
+              'chaque chiffre est sur sa carte. Tire vers le bas pour '
+              'actualiser.',
               style: text.bodySmall,
             ),
             const SizedBox(height: 16),

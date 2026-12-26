@@ -31,8 +31,8 @@ class _TokenSetupViewState extends ConsumerState<TokenSetupView> {
     'Sur github.com, avec ton compte Briz99 : photo de profil, Settings, '
         'Developer settings, Personal access tokens, Fine-grained tokens, '
         'Generate new token.',
-    'Expiration : choisis une date après la fin de ta mission, un an au '
-        'maximum.',
+    'Expiration : un an, par exemple. Passé cette date, il faudra en refaire '
+        'un.',
     'Repository access : Only select repositories, puis fpa-toolkit seul.',
     'Permissions, Repository permissions : Contents en Read-only. Rien '
         'd’autre.',
