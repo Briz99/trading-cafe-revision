@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:trading_cafe_revision/features/converter/converter_screen.dart';
+import 'package:trading_cafe_revision/features/dashboard/dashboard_screen.dart';
 import 'package:trading_cafe_revision/features/simulators/bridge_simulator_screen.dart';
 import 'package:trading_cafe_revision/features/simulators/hedge_simulator_screen.dart';
 import 'package:trading_cafe_revision/features/simulators/margin_simulator_screen.dart';
@@ -19,6 +20,12 @@ class SimulatorsScreen extends StatelessWidget {
         subtitle: 'UGX/kg, USD/t, cts/lb · kiboko et FAQ',
         icon: Icons.currency_exchange,
         screen: ConverterScreen(),
+      ),
+      const _SimulatorCard(
+        title: 'Tableau de bord café',
+        subtitle: 'Shilling, robusta, prix bord champ, fonds et alertes',
+        icon: Icons.monitor_heart_outlined,
+        screen: DashboardScreen(),
       ),
       const SizedBox(height: 24),
       Text('Simulateurs', style: Theme.of(context).textTheme.titleLarge),

@@ -6,9 +6,11 @@ import 'package:trading_cafe_revision/core/course/course_index.dart';
 import 'package:trading_cafe_revision/core/exercises/generators/futures_result_generator.dart';
 import 'package:trading_cafe_revision/core/session/study_item.dart';
 import 'package:trading_cafe_revision/data/document_store.dart';
+import 'package:trading_cafe_revision/data/market_board_source.dart';
 import 'package:trading_cafe_revision/data/progress_store.dart';
 import 'package:trading_cafe_revision/data/reminder_service.dart';
 import 'package:trading_cafe_revision/data/settings_store.dart';
+import 'package:trading_cafe_revision/data/token_store.dart';
 
 class FixedClock implements Clock {
   new(this.current);
@@ -67,6 +69,20 @@ class FakeReminderService implements ReminderService {
   }
 }
 
+/// Answers every download with [result] and records the token used.
+class FakeMarketBoardSource implements MarketBoardSource {
+  new([this.result = const DownloadFailed(DownloadFailure.offline)]);
+
+  DownloadResult result;
+  final tokens = <String?>[];
+
+  @override
+  Future<DownloadResult> download({required String? token}) async {
+    tokens.add(token);
+    return result;
+  }
+}
+
 /// Everything the app needs, faked: in-memory stores, a fixed clock, the
 /// sample items and a silent reminder.
 List<Override> testOverrides({
@@ -77,6 +93,9 @@ List<Override> testOverrides({
   List<StudyItem> items = sampleItems,
   List<CourseLesson> course = const [],
   InMemoryDocumentStore? converterStore,
+  InMemoryDocumentStore? boardStore,
+  InMemoryTokenStore? tokenStore,
+  FakeMarketBoardSource? boardSource,
 }) => [
   progressStoreProvider.overrideWithValue(
     progressStore ?? InMemoryProgressStore(),
@@ -86,6 +105,11 @@ List<Override> testOverrides({
   ),
   converterStoreProvider.overrideWithValue(
     converterStore ?? InMemoryDocumentStore(),
+  ),
+  boardStoreProvider.overrideWithValue(boardStore ?? InMemoryDocumentStore()),
+  tokenStoreProvider.overrideWithValue(tokenStore ?? InMemoryTokenStore()),
+  marketBoardSourceProvider.overrideWithValue(
+    boardSource ?? FakeMarketBoardSource(),
   ),
   reminderServiceProvider.overrideWithValue(reminder ?? FakeReminderService()),
   clockProvider.overrideWithValue(FixedClock(now ?? DateTime(2027, 1, 1, 9))),

@@ -22,6 +22,10 @@ aléatoirement, avec répétition espacée et diagnostic des erreurs typiques.
 | `lib/core/course/` | Découpage du cours en sections et recherche tolérante aux accents |
 | `tool/` | `dart run tool/preview_exercises.dart [graine]` affiche un exercice de chaque type ; `flutter test tool/render/render_visuals_test.dart` dessine les visuels du cours dans `build/visuals/` |
 
+## Tableau de bord café
+
+L'écran lit `data/tableau_de_bord.json` sur la branche `main` du dépôt privé `fpa-toolkit`, avec un jeton GitHub en lecture seule que tu saisis dans l'appli. Le jeton est chiffré sur le téléphone ; il n'est ni dans ce dépôt, ni dans l'APK, ni dans la sauvegarde. Les dernières données reçues restent lisibles hors ligne.
+
 ## Ajouter une leçon
 
 1. Créer `assets/content/lecon_N.json` sur le modèle des autres. Ne jamais renommer un `id` : il porte l'historique de révision.
