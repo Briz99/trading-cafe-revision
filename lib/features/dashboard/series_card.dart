@@ -52,7 +52,8 @@ class SeriesCard extends StatelessWidget {
               ),
             if (series.isStaleOn(today))
               Text(
-                'Dernier chiffre : ${formatMarketDay(last.day)}, ancien, à vérifier',
+                'Dernier chiffre : ${formatMarketDay(last.day)}, ancien, '
+                'à vérifier',
                 style: text.bodySmall?.copyWith(color: colors.error),
               )
             else
